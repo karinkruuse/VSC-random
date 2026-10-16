@@ -110,7 +110,7 @@ def unwrap_phase_counter(phase, frequency_residual, seconds):
     measured_step -= np.rint(
         (measured_step - expected_step) / PHASE_COUNTER_PERIOD_CYCLES
     ) * PHASE_COUNTER_PERIOD_CYCLES
-    corrupt = np.abs(measured_step - expected_step) > PHASE_COUNTER_PERIOD_CYCLES / 8
+    corrupt = np.abs(measured_step - expected_step) > PHASE_COUNTER_PERIOD_CYCLES / 64
     measured_step[corrupt] = expected_step[corrupt]
     unwrapped = np.empty_like(phase, dtype=float)
     unwrapped[0] = phase[0]
@@ -118,7 +118,7 @@ def unwrap_phase_counter(phase, frequency_residual, seconds):
     return unwrapped
 
 
-def load_recording(path):
+def load_recording(path, include_phase=False):
     path = Path(path).resolve()
     acquired, _ = recording_metadata(path)
     data = np.load(path, allow_pickle=False)
@@ -127,18 +127,21 @@ def load_recording(path):
         raise ValueError(f"Invalid time data in {path}")
     clock_time = mdates.date2num(acquired) + seconds / 86400.0
     frequency_residuals = {}
-    detrended_phases = {}
+    detrended_phases = {} if include_phase else None
     for channel in ("A", "B"):
         frequency = np.asarray(data[f"Input {channel} Frequency (Hz)"])
         set_frequency = np.asarray(data[f"Input {channel} Set Frequency (Hz)"])
-        phase = np.asarray(data[f"Input {channel} Phase (cyc)"])
         if not all(np.all(np.isfinite(values))
-                   for values in (frequency, set_frequency, phase)):
+                   for values in (frequency, set_frequency)):
             raise ValueError(f"Non-finite input-{channel} data in {path}")
         frequency_residuals[channel] = frequency - set_frequency
-        unwrapped_phase = unwrap_phase_counter(
-            phase, frequency_residuals[channel], seconds)
-        detrended_phases[channel] = detrend(unwrapped_phase, type="linear")
+        if include_phase:
+            phase = np.asarray(data[f"Input {channel} Phase (cyc)"])
+            if not np.all(np.isfinite(phase)):
+                raise ValueError(f"Non-finite input-{channel} phase data in {path}")
+            unwrapped_phase = unwrap_phase_counter(
+                phase, frequency_residuals[channel], seconds)
+            detrended_phases[channel] = detrend(unwrapped_phase, type="linear")
     return acquired, clock_time, frequency_residuals, detrended_phases
 
 
@@ -206,16 +209,22 @@ def main():
     parser.add_argument("--zoom-seconds", type=float, default=180,
                         help="Duration shown in the right column (default: 180 s)")
     parser.add_argument("--output", type=Path, help="Frequency-plot output path")
+    parser.add_argument("--phase", action="store_true",
+                        help="Also save the unwrapped, linearly detrended phase time series")
     parser.add_argument("--phase-output", type=Path, help="Phase-plot output path")
     args = parser.parse_args()
 
     if (args.carrier_usb is None) != (args.lsb_usb is None):
         parser.error("Supply both NPY files, or neither to use the interactive menu")
+    if args.phase_output and not args.phase:
+        parser.error("--phase-output requires --phase")
     if args.carrier_usb is None:
         args.carrier_usb, args.lsb_usb = choose_pair(args.search_dir)
 
-    acquired_1, time_1, frequency_1, phase_1 = load_recording(args.carrier_usb)
-    acquired_2, time_2, frequency_2, phase_2 = load_recording(args.lsb_usb)
+    acquired_1, time_1, frequency_1, phase_1 = load_recording(
+        args.carrier_usb, include_phase=args.phase)
+    acquired_2, time_2, frequency_2, phase_2 = load_recording(
+        args.lsb_usb, include_phase=args.phase)
     if acquired_1.utcoffset() != acquired_2.utcoffset():
         raise ValueError("Recordings use different UTC offsets")
 
@@ -231,26 +240,28 @@ def main():
 
     frequency_output = args.output or args.carrier_usb.with_name(
         args.carrier_usb.stem + "_two_pm_absolute_timeseries.png")
-    if args.phase_output:
-        phase_output = args.phase_output
-    elif args.output:
-        phase_output = args.output.with_name(args.output.stem + "_phase" + args.output.suffix)
-    else:
-        phase_output = args.carrier_usb.with_name(
-            args.carrier_usb.stem + "_two_pm_absolute_phase_timeseries.png")
     save_timeseries(
         rows(frequency_1, frequency_2), acquired_1, acquired_2,
         args.zoom_seconds, "Frequency − setpoint (Hz)",
         "Two-phasemeter frequency time series",
         "no synchronization, detrending, or filtering", frequency_output,
     )
-    save_timeseries(
-        rows(phase_1, phase_2), acquired_1, acquired_2,
-        args.zoom_seconds, "Linearly detrended phase (cycles)",
-        "Two-phasemeter phase time series",
-        "phase-counter unwrapping and linear detrending per trace; "
-        "no synchronization or filtering", phase_output,
-    )
+    if args.phase:
+        if args.phase_output:
+            phase_output = args.phase_output
+        elif args.output:
+            phase_output = args.output.with_name(
+                args.output.stem + "_phase" + args.output.suffix)
+        else:
+            phase_output = args.carrier_usb.with_name(
+                args.carrier_usb.stem + "_two_pm_absolute_phase_timeseries.png")
+        save_timeseries(
+            rows(phase_1, phase_2), acquired_1, acquired_2,
+            args.zoom_seconds, "Linearly detrended phase (cycles)",
+            "Two-phasemeter phase time series",
+            "phase-counter unwrapping and linear detrending per trace; "
+            "no synchronization or filtering", phase_output,
+        )
 
 
 if __name__ == "__main__":

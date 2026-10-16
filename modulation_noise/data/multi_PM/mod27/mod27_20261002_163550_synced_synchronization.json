@@ -1,0 +1,25 @@
+{
+  "reference_file": "C:\\Users\\kakruu\\Desktop\\stuff\\VSC-random\\modulation_noise\\data\\multi_PM\\mod27\\mod27_20261002_163550.npy",
+  "shifted_file": "C:\\Users\\kakruu\\Desktop\\stuff\\VSC-random\\modulation_noise\\data\\multi_PM\\mod27\\mod27_20261002_163549.npy",
+  "offset_definition": "shifted file sample j occurs at reference sample j + offset_samples",
+  "offset_samples": -41.95526662737771,
+  "offset_seconds": -1.1262281128746412,
+  "synchronization_field": "Input B I (V)",
+  "thirds_offset_seconds": [
+    -1.1260060506800658,
+    -1.1262241700972289,
+    -1.126451678589128
+  ],
+  "aligned_B_correlation": 0.9999991613832112,
+  "aligned_B_difference_std": 1.1197936024375047e-06,
+  "sample_rate_Hz": 37.25290298453746,
+  "overlap_samples": 3218609,
+  "overlap_duration_seconds": 86398.85061671425,
+  "channel_mapping": {
+    "1": "shifted file A: carrier",
+    "2": "reference file A: LSB",
+    "3": "reference file B: USB"
+  },
+  "method": "constant offset from B frequency correlation and cubic interpolation refinement; no clock-drift correction",
+  "interpolation": "carrier only; cubic interpolation can change noise near Nyquist; both sidebands remain unresampled"
+}
