@@ -1,0 +1,45 @@
+{
+  "method": "LSB/USB file is the reference; carrier/LSB is aligned by LSB; carrier/USB is aligned by USB; phase counters are unwrapped and corrupt phase steps repaired before cubic interpolation; no clock-drift correction",
+  "source_files": [
+    "C:\\Users\\kakruu\\Desktop\\stuff\\VSC-random\\modulation_noise\\data\\multi_PM\\mod35\\mod35_20261017_181745.npy",
+    "C:\\Users\\kakruu\\Desktop\\stuff\\VSC-random\\modulation_noise\\data\\multi_PM\\mod35\\mod35_20261017_181747.npy",
+    "C:\\Users\\kakruu\\Desktop\\stuff\\VSC-random\\modulation_noise\\data\\multi_PM\\mod35\\mod35_20261017_181749.npy"
+  ],
+  "reference_file": "C:\\Users\\kakruu\\Desktop\\stuff\\VSC-random\\modulation_noise\\data\\multi_PM\\mod35\\mod35_20261017_181747.npy",
+  "sample_rate_Hz": 37.25290298453746,
+  "minimum_accepted_alignment_correlation": 0.8,
+  "overlap_samples": 2390315,
+  "overlap_duration_seconds": 64164.5028574591,
+  "alignments": {
+    "carrier_LSB": {
+      "shift_samples": -76.27047870808848,
+      "shift_seconds": -2.0473700731388913,
+      "quality": 0.9794000050232475,
+      "quantity": "I (V)",
+      "thirds_shift_seconds": [
+        -2.04737726880555,
+        -2.0473543563420322,
+        -2.0473782264300926
+      ]
+    },
+    "carrier_USB": {
+      "shift_samples": 80.51723648103228,
+      "shift_seconds": 2.161368109069313,
+      "quality": 0.9792243137114012,
+      "quantity": "I (V)",
+      "thirds_shift_seconds": [
+        2.1613909358062795,
+        2.1613398366820733,
+        2.1613733721789017
+      ]
+    }
+  },
+  "channel_mapping": {
+    "Input 1": "mod35_20261017_181749.npy A: carrier",
+    "Input 2": "mod35_20261017_181747.npy A: LSB",
+    "Input 3": "mod35_20261017_181747.npy B: USB",
+    "Aux Carrier": "mod35_20261017_181745.npy A: carrier",
+    "Aux LSB": "mod35_20261017_181745.npy B: LSB",
+    "Aux USB": "mod35_20261017_181749.npy B: USB"
+  }
+}
