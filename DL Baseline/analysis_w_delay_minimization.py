@@ -1,4 +1,5 @@
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 import matplotlib.pyplot as plt
 from scipy.signal import detrend, welch
 from scipy.optimize import minimize
@@ -170,6 +171,7 @@ if (False):
     plt.xlabel('tau0 (s)')
     plt.ylabel('Cost')
     plt.tight_layout()
+    annotate_beat_notes(plt.gcf(), data)
     plt.savefig(f'plots/{filename}_delay_scan_drift.png', dpi=200)
 
 # ── 9. FINAL ASD ──────────────────────────────────────────────────────────
@@ -190,4 +192,5 @@ plt.grid(True, which='both', ls='--', alpha=0.5)
 plt.legend()
 
 plt.tight_layout()
+annotate_beat_notes(plt.gcf(), data)
 plt.savefig(f'plots/{filename}_tdi_drift_optimized_asd.png', dpi=300)

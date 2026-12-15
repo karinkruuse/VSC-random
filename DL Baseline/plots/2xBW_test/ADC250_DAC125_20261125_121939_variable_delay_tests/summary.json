@@ -1,0 +1,1200 @@
+{
+  "current": {
+    "dataset": "ADC250_DAC125_20261125_121939",
+    "native_fs_Hz": 37.25290298461634,
+    "analysis_fs_Hz": 37.25290298461634,
+    "decimation_factor": 1,
+    "selected_native_samples": 449196,
+    "duration_s": 12058.013309338507,
+    "usable_s": 12042.175617434505,
+    "target_channel": 3,
+    "pilot_channel": 2,
+    "input_bytes": 75465664,
+    "input_modified_ns": 1795617637742328900,
+    "reference_carrier_Hz": 9999992.2694016,
+    "carrier_Hz": 69999984.00813058,
+    "channel_configurations": {
+      "1": {
+        "PLL_bandwidth": "10 kHz",
+        "input_range": "400 mVpp"
+      },
+      "2": {
+        "PLL_bandwidth": "10 kHz",
+        "input_range": "400 mVpp"
+      },
+      "3": {
+        "PLL_bandwidth": "10 kHz",
+        "input_range": "4 Vpp"
+      },
+      "4": {
+        "PLL_bandwidth": "10 kHz",
+        "input_range": "4 Vpp"
+      }
+    }
+  },
+  "baseline": {
+    "dataset": "2xBW_TEST_20261103_182727",
+    "native_fs_Hz": 596.0464477538615,
+    "analysis_fs_Hz": 37.25290298461634,
+    "decimation_factor": 16,
+    "selected_native_samples": 7187136,
+    "duration_s": 12058.013309338507,
+    "usable_s": 12042.175617434505,
+    "target_channel": 2,
+    "pilot_channel": null,
+    "input_bytes": 4179761360,
+    "input_modified_ns": 1793781690727512900,
+    "reference_carrier_Hz": 9999992.262770414,
+    "carrier_Hz": 69999985.77240762,
+    "channel_configurations": {
+      "1": {
+        "PLL_bandwidth": "100 kHz",
+        "input_range": "4 Vpp"
+      },
+      "2": {
+        "PLL_bandwidth": "100 kHz",
+        "input_range": "4 Vpp"
+      },
+      "3": {
+        "PLL_bandwidth": "100 kHz",
+        "input_range": "4 Vpp"
+      },
+      "4": {
+        "PLL_bandwidth": "1 kHz",
+        "input_range": "4 Vpp"
+      }
+    }
+  },
+  "constant_delay_s": 6.100006966115596,
+  "baseline_constant_delay_s": 6.1000225799782495,
+  "alternative_constant_delays_s": {
+    "(0.08, 0.8)": 6.100006593909099,
+    "(0.01, 1)": 6.0999994495942005,
+    "(1, 5)": 6.100006986285533
+  },
+  "synthetic_control": {
+    "injected": {
+      "drift_us": 120.0,
+      "quadratic_ps": 3.0
+    },
+    "fitted": {
+      "offset_us": 0.0011520307995555941,
+      "drift_us": 120.03791957700723,
+      "quadratic_ps": 3.0000325217126544
+    },
+    "time_domain_power_reduction_percent": 99.97612649280092
+  },
+  "local_frequency_validation": [
+    {
+      "block_s": 200,
+      "fit_band": "(0.1, 1)",
+      "test_band": "(1, 5)",
+      "test_power_change_percent": 1.1272807854148859
+    },
+    {
+      "block_s": 200,
+      "fit_band": "(1, 5)",
+      "test_band": "(0.1, 1)",
+      "test_power_change_percent": 0.009199691041961167
+    },
+    {
+      "block_s": 600,
+      "fit_band": "(0.1, 1)",
+      "test_band": "(1, 5)",
+      "test_power_change_percent": 0.45769836439844
+    },
+    {
+      "block_s": 600,
+      "fit_band": "(1, 5)",
+      "test_band": "(0.1, 1)",
+      "test_power_change_percent": -0.0038569950344125026
+    }
+  ],
+  "native_decimation_check": [
+    {
+      "pipeline": "native_TDI_then_decimate",
+      "rms_0p01_1_ps": 0.05573203077400184,
+      "rms_1_5_ps": 0.04288849198004798
+    },
+    {
+      "pipeline": "decimate_then_TDI",
+      "rms_0p01_1_ps": 0.05573230063620694,
+      "rms_1_5_ps": 0.042887282247650545
+    },
+    {
+      "pipeline": "difference",
+      "rms_0p01_1_ps": 1.9356499284283746e-05,
+      "rms_1_5_ps": 5.4963920018005066e-05
+    }
+  ],
+  "amplitude_phase_validation": [
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 0.05,
+      "test_power_change_percent": 1.1633279234730232,
+      "amplitude_coefficients_cycles": "[0.0025586530075127813, 0.004691443264974928, 0.0001200723395356172]"
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1,
+      "test_power_change_percent": 1.3074460584398429,
+      "amplitude_coefficients_cycles": "[0.0025586530075127813, 0.004691443264974928, 0.0001200723395356172]"
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "band_low_Hz": 1,
+      "band_high_Hz": 5,
+      "test_power_change_percent": -0.09355400779763601,
+      "amplitude_coefficients_cycles": "[0.0025586530075127813, 0.004691443264974928, 0.0001200723395356172]"
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 0.05,
+      "test_power_change_percent": 1.7573221126421679,
+      "amplitude_coefficients_cycles": "[-0.015407190919772948, -0.004854724141964974, -0.0002428245608393261]"
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1,
+      "test_power_change_percent": 2.326424506343505,
+      "amplitude_coefficients_cycles": "[-0.015407190919772948, -0.004854724141964974, -0.0002428245608393261]"
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "band_low_Hz": 1,
+      "band_high_Hz": 5,
+      "test_power_change_percent": 4.267887489090749,
+      "amplitude_coefficients_cycles": "[-0.015407190919772948, -0.004854724141964974, -0.0002428245608393261]"
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 0.05,
+      "test_power_change_percent": 3.180108132380588,
+      "amplitude_coefficients_cycles": "[0.0009294920275945737, 0.005491926765410954, 0.0016017191187925701]"
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1,
+      "test_power_change_percent": 3.655872180595132,
+      "amplitude_coefficients_cycles": "[0.0009294920275945737, 0.005491926765410954, 0.0016017191187925701]"
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "band_low_Hz": 1,
+      "band_high_Hz": 5,
+      "test_power_change_percent": 3.5783303160734414,
+      "amplitude_coefficients_cycles": "[0.0009294920275945737, 0.005491926765410954, 0.0016017191187925701]"
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 0.05,
+      "test_power_change_percent": 4.35382393058672,
+      "amplitude_coefficients_cycles": "[-0.012662492845471014, -0.003988562170362084, -0.0017302983624337962]"
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1,
+      "test_power_change_percent": 3.4922631956819217,
+      "amplitude_coefficients_cycles": "[-0.012662492845471014, -0.003988562170362084, -0.0017302983624337962]"
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "band_low_Hz": 1,
+      "band_high_Hz": 5,
+      "test_power_change_percent": 1.079408790623515,
+      "amplitude_coefficients_cycles": "[-0.012662492845471014, -0.003988562170362084, -0.0017302983624337962]"
+    }
+  ],
+  "clock_time_warp": {
+    "delay_std_after_detrend_ns": 4.007145790665117,
+    "delay_peak_to_peak_ns": 25.114491230006532,
+    "band_rms": [
+      {
+        "model": "constant_plus_clock_correction",
+        "band_low_Hz": 0.001,
+        "band_high_Hz": 0.01,
+        "timing_rms_ps": 0.1850595191838957
+      },
+      {
+        "model": "constant_plus_clock_correction",
+        "band_low_Hz": 0.01,
+        "band_high_Hz": 1.0,
+        "timing_rms_ps": 0.08131039437654311
+      },
+      {
+        "model": "constant_plus_clock_correction",
+        "band_low_Hz": 0.1,
+        "band_high_Hz": 5.0,
+        "timing_rms_ps": 0.0652018111834109
+      },
+      {
+        "model": "constant_plus_clock_correction",
+        "band_low_Hz": 1.0,
+        "band_high_Hz": 5.0,
+        "timing_rms_ps": 0.0480458568457848
+      },
+      {
+        "model": "SYSREF_clock_time_warp",
+        "band_low_Hz": 0.001,
+        "band_high_Hz": 0.01,
+        "timing_rms_ps": 0.1850584780192696
+      },
+      {
+        "model": "SYSREF_clock_time_warp",
+        "band_low_Hz": 0.01,
+        "band_high_Hz": 1.0,
+        "timing_rms_ps": 0.08131080411558225
+      },
+      {
+        "model": "SYSREF_clock_time_warp",
+        "band_low_Hz": 0.1,
+        "band_high_Hz": 5.0,
+        "timing_rms_ps": 0.06520181345940383
+      },
+      {
+        "model": "SYSREF_clock_time_warp",
+        "band_low_Hz": 1.0,
+        "band_high_Hz": 5.0,
+        "timing_rms_ps": 0.048045854783888786
+      },
+      {
+        "model": "difference",
+        "band_low_Hz": 0.001,
+        "band_high_Hz": 0.01,
+        "timing_rms_ps": 4.2870747469701285e-06
+      },
+      {
+        "model": "difference",
+        "band_low_Hz": 0.01,
+        "band_high_Hz": 1.0,
+        "timing_rms_ps": 2.0223836026667923e-06
+      },
+      {
+        "model": "difference",
+        "band_low_Hz": 0.1,
+        "band_high_Hz": 5.0,
+        "timing_rms_ps": 5.186254365999944e-07
+      },
+      {
+        "model": "difference",
+        "band_low_Hz": 1.0,
+        "band_high_Hz": 5.0,
+        "timing_rms_ps": 3.3416504668448797e-07
+      }
+    ]
+  },
+  "smooth_physical_delay_validation": [
+    {
+      "split": "alternating_600s",
+      "fold": 0,
+      "model": "quadratic",
+      "constant_test_RMSE_ps": 0.3965505547086391,
+      "model_test_RMSE_ps": 0.3534398711196798,
+      "test_power_change_percent": -20.560965541753852,
+      "parameters": "{\"quadratic_ps\": 0.3071002295968921}",
+      "linearization_max_error_ps": 0.00041496428301845967
+    },
+    {
+      "split": "alternating_600s",
+      "fold": 0,
+      "model": "cubic",
+      "constant_test_RMSE_ps": 0.3965505547086391,
+      "model_test_RMSE_ps": 0.297406276937621,
+      "test_power_change_percent": -43.752511288792014,
+      "parameters": "{\"quadratic_ps\": 0.3969214925050253, \"cubic_ps\": 0.6939776295120256}",
+      "linearization_max_error_ps": 0.0008149854602465534
+    },
+    {
+      "split": "alternating_600s",
+      "fold": 1,
+      "model": "quadratic",
+      "constant_test_RMSE_ps": 0.39451904971253915,
+      "model_test_RMSE_ps": 0.3796241516698554,
+      "test_power_change_percent": -7.408373714646654,
+      "parameters": "{\"quadratic_ps\": 0.6150210411803401}",
+      "linearization_max_error_ps": 0.0005451579139254259
+    },
+    {
+      "split": "alternating_600s",
+      "fold": 1,
+      "model": "cubic",
+      "constant_test_RMSE_ps": 0.39451904971253915,
+      "model_test_RMSE_ps": 0.3472278570314209,
+      "test_power_change_percent": -22.53720495434548,
+      "parameters": "{\"quadratic_ps\": 0.46575920977132923, \"cubic_ps\": 1.0760513709446395}",
+      "linearization_max_error_ps": 0.000766555932688262
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "model": "quadratic",
+      "constant_test_RMSE_ps": 0.3978625407044046,
+      "model_test_RMSE_ps": 0.5629875817850046,
+      "test_power_change_percent": 100.2310973650427,
+      "parameters": "{\"quadratic_ps\": -0.28352654695895396}",
+      "linearization_max_error_ps": 0.00047825195481705773
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "model": "cubic",
+      "constant_test_RMSE_ps": 0.3978625407044046,
+      "model_test_RMSE_ps": 11.33425174456851,
+      "test_power_change_percent": 81055.80794143741,
+      "parameters": "{\"quadratic_ps\": -11.80368691639305, \"cubic_ps\": -7.678233023459711}",
+      "linearization_max_error_ps": 0.00533322399056152
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "model": "quadratic",
+      "constant_test_RMSE_ps": 1.0837548624213782,
+      "model_test_RMSE_ps": 1.0916349897270476,
+      "test_power_change_percent": 1.4595138277903041,
+      "parameters": "{\"quadratic_ps\": 1.7427108756765435}",
+      "linearization_max_error_ps": 0.0008866367440851786
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "model": "cubic",
+      "constant_test_RMSE_ps": 1.0837548624213782,
+      "model_test_RMSE_ps": 6.429895611488308,
+      "test_power_change_percent": 3420.0248262575715,
+      "parameters": "{\"quadratic_ps\": -6.152827364721596, \"cubic_ps\": 5.267852657195503}",
+      "linearization_max_error_ps": 0.003005343614751299
+    }
+  ],
+  "model_parameters": [
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "wide",
+      "model": "constant",
+      "parameters": {
+        "offset_us": 0.07113546511983175
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "wide",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": 0.05626773228854345,
+        "drift_us": -1.0182943554162525
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "wide",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": 0.05494906836599847,
+        "pilot_now_gain": 0.02862972843729647
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "wide",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": 0.06506882343171899,
+        "pilot_now_gain": 0.02769883894469963,
+        "pilot_delayed_gain": 0.033217621776646604
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "wide",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": 0.07409736966225917,
+        "reference_shift_us": -1.4344663215033564
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "wide",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": 0.06763099933222513,
+        "clock_gain_ppm": -4.239958109855984
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "wide",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": 0.07113667295562867,
+        "curvature": 0.009301984244169408
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "constant",
+      "parameters": {
+        "offset_us": -0.48668132294612126
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": -0.5829630522823683,
+        "drift_us": -7.630133315987416
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": -0.5594813525845067,
+        "pilot_now_gain": 0.028674758195301835
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": -0.6319938868313706,
+        "pilot_now_gain": 0.03020235048157996,
+        "pilot_delayed_gain": 0.03259262273643647
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": -0.4507355451031974,
+        "reference_shift_us": -4.084985509494189
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": -0.47612286605835225,
+        "clock_gain_ppm": 2.222470235456109
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": -0.4867405039296652,
+        "curvature": 0.031011626628778655
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "wide",
+      "model": "constant",
+      "parameters": {
+        "offset_us": -0.22752050230856896
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "wide",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": -0.23497748074493824,
+        "drift_us": 0.3954012362977051
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "wide",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": -0.19526035663802357,
+        "pilot_now_gain": 0.029111365043135516
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "wide",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": -0.1872658062672469,
+        "pilot_now_gain": 0.028286735999093496,
+        "pilot_delayed_gain": 0.03228087274591188
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "wide",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": -0.22405481696369436,
+        "reference_shift_us": -1.8679121334233595
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "wide",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": -0.22635773419937763,
+        "clock_gain_ppm": 3.3151840012245692
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "wide",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": -0.2275155716034977,
+        "curvature": 0.010421546809554906
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "constant",
+      "parameters": {
+        "offset_us": -0.023740069441211313
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": -0.059271596070304154,
+        "drift_us": 2.706987131900254
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": 0.04239808080052957,
+        "pilot_now_gain": 0.031121478836368965
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": 0.13517627805417412,
+        "pilot_now_gain": 0.03263690324167541,
+        "pilot_delayed_gain": 0.032511698621742025
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": 0.05722359845179397,
+        "reference_shift_us": -8.659787850289925
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": -0.03026224331211563,
+        "clock_gain_ppm": -4.159869381451031
+      }
+    },
+    {
+      "split": "alternating_400s",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": -0.02373664504454741,
+        "curvature": 0.009343138137202268
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "wide",
+      "model": "constant",
+      "parameters": {
+        "offset_us": 0.06257142652249341
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "wide",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": 0.2700295155025616,
+        "drift_us": 0.8325915019227651
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "wide",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": 0.07329977958979661,
+        "pilot_now_gain": 0.025534474212494183
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "wide",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": 0.0734751475830009,
+        "pilot_now_gain": 0.02443861069405296,
+        "pilot_delayed_gain": 0.03213558237553117
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "wide",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": 0.07082667030578445,
+        "reference_shift_us": -3.990330862552658
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "wide",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": 0.06348492465979545,
+        "clock_gain_ppm": 1.4817792696241123
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "wide",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": 0.06257577437367953,
+        "curvature": 0.010851135869915407
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "constant",
+      "parameters": {
+        "offset_us": 0.23013684944938498
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": -0.3015459682336148,
+        "drift_us": -2.17596817912857
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": 0.22197987151419155,
+        "pilot_now_gain": 0.024839079624544354
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": 0.19603162319764353,
+        "pilot_now_gain": 0.025833809897753968,
+        "pilot_delayed_gain": 0.030242729299121734
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": 0.36292210657825663,
+        "reference_shift_us": -11.999626490694858
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": 0.2313768448178626,
+        "clock_gain_ppm": 0.4001241316790098
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 0,
+      "fit": "lobe",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": 0.23010918136133823,
+        "curvature": 0.03215457241175156
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "wide",
+      "model": "constant",
+      "parameters": {
+        "offset_us": -0.21406914762119178
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "wide",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": -0.14689300517369377,
+        "drift_us": -0.2712136935268562
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "wide",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": -0.21033890925701604,
+        "pilot_now_gain": 0.0321750623737512
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "wide",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": -0.1924112868513938,
+        "pilot_now_gain": 0.03151941444069761,
+        "pilot_delayed_gain": 0.03338520052056362
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "wide",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": -0.21562700200093735,
+        "reference_shift_us": 0.8398009235232523
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "wide",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": -0.21613201673708626,
+        "clock_gain_ppm": -3.6560160862082216
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "wide",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": -0.2140673493025963,
+        "curvature": 0.008883610838114111
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "constant",
+      "parameters": {
+        "offset_us": -0.7540928207467212
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "linear_delay",
+      "parameters": {
+        "offset_us": 0.6733473172613645,
+        "drift_us": -5.751033303177708
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "DAC_pilot",
+      "parameters": {
+        "offset_us": -0.7591861353421931,
+        "pilot_now_gain": 0.0349291390204001
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "DAC_pilot_two_taps",
+      "parameters": {
+        "offset_us": -0.708941349039389,
+        "pilot_now_gain": 0.03702976826310645,
+        "pilot_delayed_gain": 0.0348939195382596
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "reference_latency",
+      "parameters": {
+        "offset_us": -0.7547638011250749,
+        "reference_shift_us": 0.09523384097052291
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "clock_coupling",
+      "parameters": {
+        "offset_us": -0.7597790005060413,
+        "clock_gain_ppm": -1.7425596545426039
+      }
+    },
+    {
+      "split": "first_half_second_half",
+      "fold": 1,
+      "fit": "lobe",
+      "model": "RF_transfer_curvature",
+      "parameters": {
+        "offset_us": -0.7540983550744833,
+        "curvature": 0.007790007158815588
+      }
+    }
+  ],
+  "full_record_parameters": {
+    "constant": {
+      "offset_us": -0.07729145321907742
+    },
+    "linear_delay": {
+      "offset_us": -0.076584168307775,
+      "drift_us": -0.3486958544297843
+    },
+    "DAC_pilot": {
+      "offset_us": -0.06959697800700354,
+      "pilot_now_gain": 0.028888874860166468
+    },
+    "DAC_pilot_two_taps": {
+      "offset_us": -0.060581701740250606,
+      "pilot_now_gain": 0.028011863527748617,
+      "pilot_delayed_gain": 0.032748144395000865
+    },
+    "reference_latency": {
+      "offset_us": -0.07406464119596756,
+      "reference_shift_us": -1.6457214603631731
+    },
+    "clock_coupling": {
+      "offset_us": -0.07775408578339321,
+      "clock_gain_ppm": -0.7840271410841788
+    },
+    "RF_transfer_curvature": {
+      "offset_us": -0.0772884902453709,
+      "curvature": 0.00986175760036365
+    }
+  },
+  "limits": [
+    "Block delays test timing alignment of modulation; they do not measure ps RF delay jitter.",
+    "Smooth physical delay includes the f_set*delta_tau carrier phase term.",
+    "Phase data at one RF carrier cannot uniquely identify delay jitter versus correlated phase errors.",
+    "Ch2 pilot passes through the DAC; it is tested as a DAC-path witness, not an independent ideal clock."
+  ],
+  "same_PLL_controls": {
+    "recordings": [
+      {
+        "dataset": "ADS250_DAC125_20261124_101804",
+        "native_fs_Hz": 37.25290298461634,
+        "analysis_fs_Hz": 37.25290298461634,
+        "decimation_factor": 1,
+        "selected_native_samples": 449196,
+        "duration_s": 12058.013309338507,
+        "usable_s": 12042.175617434505,
+        "target_channel": 3,
+        "pilot_channel": null,
+        "input_bytes": 78888328,
+        "input_modified_ns": 1795524490144160100,
+        "reference_carrier_Hz": 9999992.289128406,
+        "carrier_Hz": 69999984.16481248,
+        "channel_configurations": {
+          "1": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          },
+          "2": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          },
+          "3": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          },
+          "4": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          }
+        }
+      },
+      {
+        "dataset": "ADC250DAC125_20261112_111118",
+        "native_fs_Hz": 149.01161193846536,
+        "analysis_fs_Hz": 37.25290298461634,
+        "decimation_factor": 4,
+        "selected_native_samples": 1796784,
+        "duration_s": 12058.013309338507,
+        "usable_s": 12042.175617434505,
+        "target_channel": 3,
+        "pilot_channel": null,
+        "input_bytes": 3244400776,
+        "input_modified_ns": 1795510857529987000,
+        "reference_carrier_Hz": 9999992.278818365,
+        "carrier_Hz": 69999985.24773256,
+        "channel_configurations": {
+          "1": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          },
+          "2": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          },
+          "3": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          },
+          "4": {
+            "PLL_bandwidth": "10 kHz",
+            "input_range": "4 Vpp"
+          }
+        }
+      }
+    ],
+    "band_rms": [
+      {
+        "dataset": "ADC250_DAC125_20261125_121939",
+        "band_low_Hz": 0.001,
+        "band_high_Hz": 0.01,
+        "phase_rms_cycles": 1.2954163383425035e-05,
+        "timing_rms_ps": 0.18505951918389574
+      },
+      {
+        "dataset": "ADC250_DAC125_20261125_121939",
+        "band_low_Hz": 0.01,
+        "band_high_Hz": 1.0,
+        "phase_rms_cycles": 5.691726306052808e-06,
+        "timing_rms_ps": 0.08131039437654311
+      },
+      {
+        "dataset": "ADC250_DAC125_20261125_121939",
+        "band_low_Hz": 0.1,
+        "band_high_Hz": 5.0,
+        "phase_rms_cycles": 4.564125740139912e-06,
+        "timing_rms_ps": 0.0652018111834109
+      },
+      {
+        "dataset": "ADC250_DAC125_20261125_121939",
+        "band_low_Hz": 1.0,
+        "band_high_Hz": 5.0,
+        "phase_rms_cycles": 3.363209210861867e-06,
+        "timing_rms_ps": 0.0480458568457848
+      },
+      {
+        "dataset": "ADS250_DAC125_20261124_101804",
+        "band_low_Hz": 0.001,
+        "band_high_Hz": 0.01,
+        "phase_rms_cycles": 8.89106927933027e-06,
+        "timing_rms_ps": 0.12701530415202042
+      },
+      {
+        "dataset": "ADS250_DAC125_20261124_101804",
+        "band_low_Hz": 0.01,
+        "band_high_Hz": 1.0,
+        "phase_rms_cycles": 4.944791453660684e-06,
+        "timing_rms_ps": 0.07063989388938072
+      },
+      {
+        "dataset": "ADS250_DAC125_20261124_101804",
+        "band_low_Hz": 0.1,
+        "band_high_Hz": 5.0,
+        "phase_rms_cycles": 4.30445171394676e-06,
+        "timing_rms_ps": 0.061492181252671155
+      },
+      {
+        "dataset": "ADS250_DAC125_20261124_101804",
+        "band_low_Hz": 1.0,
+        "band_high_Hz": 5.0,
+        "phase_rms_cycles": 3.300833114874298e-06,
+        "timing_rms_ps": 0.04715476945112736
+      },
+      {
+        "dataset": "ADC250DAC125_20261112_111118",
+        "band_low_Hz": 0.001,
+        "band_high_Hz": 0.01,
+        "phase_rms_cycles": 5.11409535857537e-06,
+        "timing_rms_ps": 0.07305852051934576
+      },
+      {
+        "dataset": "ADC250DAC125_20261112_111118",
+        "band_low_Hz": 0.01,
+        "band_high_Hz": 1.0,
+        "phase_rms_cycles": 3.826231449973474e-06,
+        "timing_rms_ps": 0.05466046080484585
+      },
+      {
+        "dataset": "ADC250DAC125_20261112_111118",
+        "band_low_Hz": 0.1,
+        "band_high_Hz": 5.0,
+        "phase_rms_cycles": 3.830029633002457e-06,
+        "timing_rms_ps": 0.054714720573837826
+      },
+      {
+        "dataset": "ADC250DAC125_20261112_111118",
+        "band_low_Hz": 1.0,
+        "band_high_Hz": 5.0,
+        "phase_rms_cycles": 2.815322147714017e-06,
+        "timing_rms_ps": 0.04021889630048473
+      }
+    ]
+  },
+  "pilot_candidate_band_rms": [
+    {
+      "model": "SYSREF baseline",
+      "band_low_Hz": 0.001,
+      "band_high_Hz": 0.01,
+      "phase_rms_cycles": 1.2954163383425035e-05,
+      "timing_rms_ps": 0.18505951918389574
+    },
+    {
+      "model": "SYSREF baseline",
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1.0,
+      "phase_rms_cycles": 5.691726306052808e-06,
+      "timing_rms_ps": 0.08131039437654311
+    },
+    {
+      "model": "SYSREF baseline",
+      "band_low_Hz": 0.1,
+      "band_high_Hz": 5.0,
+      "phase_rms_cycles": 4.564125740139912e-06,
+      "timing_rms_ps": 0.0652018111834109
+    },
+    {
+      "model": "SYSREF baseline",
+      "band_low_Hz": 1.0,
+      "band_high_Hz": 5.0,
+      "phase_rms_cycles": 3.363209210861867e-06,
+      "timing_rms_ps": 0.0480458568457848
+    },
+    {
+      "model": "Small fitted DAC-pilot correction",
+      "band_low_Hz": 0.001,
+      "band_high_Hz": 0.01,
+      "phase_rms_cycles": 1.2828909861809679e-05,
+      "timing_rms_ps": 0.18327018275203588
+    },
+    {
+      "model": "Small fitted DAC-pilot correction",
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1.0,
+      "phase_rms_cycles": 5.625667936848992e-06,
+      "timing_rms_ps": 0.08036670317232593
+    },
+    {
+      "model": "Small fitted DAC-pilot correction",
+      "band_low_Hz": 0.1,
+      "band_high_Hz": 5.0,
+      "phase_rms_cycles": 4.534073401347012e-06,
+      "timing_rms_ps": 0.0647724919597178
+    },
+    {
+      "model": "Small fitted DAC-pilot correction",
+      "band_low_Hz": 1.0,
+      "band_high_Hz": 5.0,
+      "phase_rms_cycles": 3.3438641476864583e-06,
+      "timing_rms_ps": 0.04776949873728635
+    }
+  ]
+}

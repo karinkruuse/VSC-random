@@ -26,6 +26,7 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 from scipy.interpolate import interp1d
 from scipy.optimize import minimize_scalar
 from scipy.signal import detrend, welch
@@ -158,6 +159,7 @@ def main():
         ax_asd.legend(fontsize=8)
 
     fig.tight_layout()
+    annotate_beat_notes(fig, data)
     fig.savefig(OUT_PLOT, dpi=150)
     print(f"Saved {OUT_PLOT}")
 

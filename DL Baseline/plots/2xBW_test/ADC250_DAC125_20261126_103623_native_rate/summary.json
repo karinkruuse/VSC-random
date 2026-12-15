@@ -1,0 +1,79 @@
+{
+  "dataset": "ADC250_DAC125_20261126_103623",
+  "input_bytes": 58236088,
+  "input_modified_ns": 1795686365316124500,
+  "samples": 346639,
+  "fs_Hz": 596.0464477525993,
+  "decimation_factor": 1,
+  "duration_s": 581.5620599808,
+  "usable_s": 569.1083325452479,
+  "mean_measured_frequencies_Hz": {
+    "1": 69999983.76637879,
+    "2": 14999378.073201563,
+    "3": 54999919.767454796,
+    "4": 9999992.282861866
+  },
+  "timing_carrier_Hz": 69999983.76644768,
+  "reference_carrier_Hz": 9999992.282861866,
+  "DAC_clock_Hz": 124999903.53577332,
+  "initial_delay_s": 6.1,
+  "fitted_delay_s": 6.100007052354734,
+  "fit_band_Hz": [
+    0.1,
+    5.0
+  ],
+  "initial_fit_phase_rms_cycles": 4.226088161829381e-06,
+  "fitted_fit_phase_rms_cycles": 4.090636383732991e-06,
+  "clock_phase_model": "(f_DAC_clock-Dnu1)*q4 + Dnu1*Dq4",
+  "phase_detrend": "global linear after complete TDI combination",
+  "PSD": "single full-record Hann periodogram, no averaging or binning",
+  "constant_delay_plot_minimum_Hz": 0.01,
+  "constant_delay_plot_maximum_Hz": 298.02322387629965,
+  "frequency_resolution_Hz": 0.0017571347014507003,
+  "plot_maximum_Hz": 100.0,
+  "interpolation_order": 31,
+  "band_rms": [
+    {
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 0.1,
+      "phase_rms_cycles": 4.121582269002762e-06,
+      "timing_rms_ps": 0.058879760354720465
+    },
+    {
+      "band_low_Hz": 0.1,
+      "band_high_Hz": 1.0,
+      "phase_rms_cycles": 2.7644692063699063e-06,
+      "timing_rms_ps": 0.039492426392461095
+    },
+    {
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1.0,
+      "phase_rms_cycles": 4.9649948793118535e-06,
+      "timing_rms_ps": 0.07092851472476584
+    },
+    {
+      "band_low_Hz": 0.1,
+      "band_high_Hz": 5.0,
+      "phase_rms_cycles": 4.090636383732991e-06,
+      "timing_rms_ps": 0.05843767617691521
+    },
+    {
+      "band_low_Hz": 1.0,
+      "band_high_Hz": 5.0,
+      "phase_rms_cycles": 3.013187790947038e-06,
+      "timing_rms_ps": 0.04304554985327463
+    },
+    {
+      "band_low_Hz": 5.0,
+      "band_high_Hz": 50.0,
+      "phase_rms_cycles": 7.285223834835674e-06,
+      "timing_rms_ps": 0.1040746503476708
+    },
+    {
+      "band_low_Hz": 50.0,
+      "band_high_Hz": 100.0,
+      "phase_rms_cycles": 7.745201565756517e-06,
+      "timing_rms_ps": 0.11064576231328985
+    }
+  ]
+}

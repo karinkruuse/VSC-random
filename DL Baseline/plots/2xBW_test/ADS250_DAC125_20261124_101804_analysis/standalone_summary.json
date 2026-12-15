@@ -1,0 +1,141 @@
+{
+  "dataset": "ADS250_DAC125_20261124_101804",
+  "label": "ADC 250 / DAC 125 MHz (PLL 10 kHz, alias corrected)",
+  "input_bytes": 78888328,
+  "input_modified_ns": 1795524490144160100,
+  "selected_native_samples": 469569,
+  "decimation_factor": 1,
+  "maximum_requested_hours": 3.5016380177353743,
+  "selected_duration_s": 12604.896863847347,
+  "available_duration_s": 12604.870020300801,
+  "welch_segments": 250,
+  "reference_carrier_Hz": 9999992.289184993,
+  "reference_timing_model": "SYSREF phase / fixed measured mean SYSREF frequency",
+  "alias_phase_model": "-image phase + 12.5 * SYSREF phase",
+  "DAC_SYSREF_ratio": 12.5,
+  "alias_correction_125MHz": true,
+  "channels": [
+    2,
+    3
+  ],
+  "mean_measured_frequencies_Hz": {
+    "1": 69999984.16426699,
+    "2": 54999919.45060103,
+    "3": 54999919.45060098,
+    "4": 9999992.289184993
+  },
+  "alias_model": "phase_RF = -phase_image + 12.5 * phase_SYSREF",
+  "timing_normalization": "phase residual divided by mean input RF frequency, not 55 MHz image",
+  "fit_band_Hz": [
+    0.1,
+    5.0
+  ],
+  "interpolation_order": 31,
+  "low_frequency_spectra": [
+    {
+      "channel": 2,
+      "requested_segment_s": 1000,
+      "actual_segment_s": 999.9757606912751,
+      "bin_spacing_Hz": 0.0010000242398962831,
+      "welch_windows": 24
+    },
+    {
+      "channel": 2,
+      "requested_segment_s": 10000,
+      "actual_segment_s": 9999.999198823152,
+      "bin_spacing_Hz": 0.00010000000801176914,
+      "welch_windows": 1
+    },
+    {
+      "channel": 3,
+      "requested_segment_s": 1000,
+      "actual_segment_s": 999.9757606912751,
+      "bin_spacing_Hz": 0.0010000242398962831,
+      "welch_windows": 24
+    },
+    {
+      "channel": 3,
+      "requested_segment_s": 10000,
+      "actual_segment_s": 9999.999198823152,
+      "bin_spacing_Hz": 0.00010000000801176914,
+      "welch_windows": 1
+    }
+  ],
+  "analysis_notes": "Phase wrapping is off; no unwrapping, variable delay, or comb filtering applied.",
+  "results": [
+    {
+      "dataset": "ADS250_DAC125_20261124_101804",
+      "channel": 2,
+      "carrier_Hz": 69999984.16428787,
+      "native_fs_Hz": 37.25290298461634,
+      "analysis_fs_Hz": 37.25290298461634,
+      "configuration": "ADC 250 / DAC 125 MHz (PLL 10 kHz, alias corrected)",
+      "selected_hours": 3.5013602399575965,
+      "usable_s": 12589.918165402547,
+      "welch_segment_s": 99.99220736000751,
+      "welch_segments": 250,
+      "delay_s": 6.100024522732368,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1.0,
+      "phase_rms_cyc": 5.4218491046787975e-06,
+      "timing_rms_ps": 0.07745500473191365
+    },
+    {
+      "dataset": "ADS250_DAC125_20261124_101804",
+      "channel": 2,
+      "carrier_Hz": 69999984.16428787,
+      "native_fs_Hz": 37.25290298461634,
+      "analysis_fs_Hz": 37.25290298461634,
+      "configuration": "ADC 250 / DAC 125 MHz (PLL 10 kHz, alias corrected)",
+      "selected_hours": 3.5013602399575965,
+      "usable_s": 12589.918165402547,
+      "welch_segment_s": 99.99220736000751,
+      "welch_segments": 250,
+      "delay_s": 6.100024522732368,
+      "band_low_Hz": 0.1,
+      "band_high_Hz": 5.0,
+      "phase_rms_cyc": 4.28286832416252e-06,
+      "timing_rms_ps": 0.06118384704360441
+    },
+    {
+      "dataset": "ADS250_DAC125_20261124_101804",
+      "channel": 3,
+      "carrier_Hz": 69999984.16428787,
+      "native_fs_Hz": 37.25290298461634,
+      "analysis_fs_Hz": 37.25290298461634,
+      "configuration": "ADC 250 / DAC 125 MHz (PLL 10 kHz, alias corrected)",
+      "selected_hours": 3.5013602399575965,
+      "usable_s": 12589.918165402547,
+      "welch_segment_s": 99.99220736000751,
+      "welch_segments": 250,
+      "delay_s": 6.100024029681289,
+      "band_low_Hz": 0.01,
+      "band_high_Hz": 1.0,
+      "phase_rms_cyc": 5.324028391015266e-06,
+      "timing_rms_ps": 0.07605756564915686
+    },
+    {
+      "dataset": "ADS250_DAC125_20261124_101804",
+      "channel": 3,
+      "carrier_Hz": 69999984.16428787,
+      "native_fs_Hz": 37.25290298461634,
+      "analysis_fs_Hz": 37.25290298461634,
+      "configuration": "ADC 250 / DAC 125 MHz (PLL 10 kHz, alias corrected)",
+      "selected_hours": 3.5013602399575965,
+      "usable_s": 12589.918165402547,
+      "welch_segment_s": 99.99220736000751,
+      "welch_segments": 250,
+      "delay_s": 6.100024029681289,
+      "band_low_Hz": 0.1,
+      "band_high_Hz": 5.0,
+      "phase_rms_cyc": 4.270835328242094e-06,
+      "timing_rms_ps": 0.061011947062996064
+    }
+  ],
+  "pll_bandwidths_from_header": {
+    "1": "10 kHz",
+    "2": "10 kHz",
+    "3": "10 kHz",
+    "4": "10 kHz"
+  }
+}

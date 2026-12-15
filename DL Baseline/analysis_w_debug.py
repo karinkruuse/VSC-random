@@ -1,5 +1,6 @@
 import os
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 import matplotlib.pyplot as plt
 from scipy.signal import detrend
 from pytdi.dsp import timeshift
@@ -194,6 +195,7 @@ if (False):
 
 
     plt.tight_layout()
+    annotate_beat_notes(plt.gcf(), data)
     plt.savefig(f'plots/{filename}_debug_tdi.png', dpi=300)
     plt.show()
 
@@ -276,4 +278,5 @@ plt.grid(True, which='both', ls='--', alpha=0.5)
 plt.legend()
 
 plt.tight_layout()
+annotate_beat_notes(plt.gcf(), data)
 plt.savefig(f'plots/{filename}_TDI1_asd.png', dpi=300)

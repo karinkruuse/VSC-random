@@ -1,0 +1,104 @@
+{
+  "maximum_selected_hours": 1.0,
+  "welch_segment_s": 100.0,
+  "welch_overlap": 0.5,
+  "log_bins_per_decade": 40,
+  "fit_band_Hz": [
+    0.1,
+    5.0
+  ],
+  "plot_band_Hz": [
+    0.01,
+    5.0
+  ],
+  "clock_reference_channel": 4,
+  "interpolation_order": 31,
+  "duration_policy": "Use up to the requested maximum per run; shorter runs use all available data",
+  "default_selection_reason": "The first hour precedes the Nov 5 phase/frequency transient at ~1.306 h",
+  "sources": [
+    {
+      "dataset": "2xBW_TEST_20261103_182727",
+      "label": "ADC clock change (70 MHz, alias corrected)",
+      "input_bytes": 4179761360,
+      "input_modified_ns": 1793781690727512900,
+      "selected_native_samples": 2145760,
+      "decimation_factor": 16,
+      "maximum_requested_hours": 1.0,
+      "selected_duration_s": 3599.9879004162703,
+      "available_duration_s": 54784.958660608005,
+      "welch_segments": 70,
+      "alias_correction_125MHz": true,
+      "channels": [
+        2
+      ]
+    },
+    {
+      "dataset": "2xBW_TEST_20261104_164049",
+      "label": "ADC + DAC clock change (25 MHz)",
+      "input_bytes": 397765096,
+      "input_modified_ns": 1793870408544248200,
+      "selected_native_samples": 134110,
+      "decimation_factor": 1,
+      "maximum_requested_hours": 1.0,
+      "selected_duration_s": 3599.9879004162703,
+      "available_duration_s": 63555.9596785664,
+      "welch_segments": 70,
+      "alias_correction_125MHz": false,
+      "channels": [
+        2,
+        3
+      ]
+    },
+    {
+      "dataset": "2xBW_TEST_20261105_161621",
+      "label": "ADC + DAC clock change (70 MHz)",
+      "input_bytes": 387951208,
+      "input_modified_ns": 1793953784891864200,
+      "selected_native_samples": 134110,
+      "decimation_factor": 1,
+      "maximum_requested_hours": 1.0,
+      "selected_duration_s": 3599.9879004162703,
+      "available_duration_s": 61987.8671187968,
+      "welch_segments": 70,
+      "alias_correction_125MHz": false,
+      "channels": [
+        2,
+        3
+      ]
+    },
+    {
+      "dataset": "2xBW_TEST_20261106_093317",
+      "label": "Timing failure fix (70 MHz, internal PM clock)",
+      "input_bytes": 1907704,
+      "input_modified_ns": 1793954597360793900,
+      "selected_native_samples": 11351,
+      "decimation_factor": 1,
+      "maximum_requested_hours": 1.0,
+      "selected_duration_s": 304.7010861056229,
+      "available_duration_s": 304.67424256000004,
+      "welch_segments": 4,
+      "alias_correction_125MHz": false,
+      "channels": [
+        2,
+        3
+      ]
+    },
+    {
+      "dataset": "2xBW_TEST_20261106_094311",
+      "label": "Timing failure fix (70 MHz, external PM clock)",
+      "input_bytes": 12543616,
+      "input_modified_ns": 1793956596335834400,
+      "selected_native_samples": 74660,
+      "decimation_factor": 1,
+      "maximum_requested_hours": 1.0,
+      "selected_duration_s": 2004.1391144961506,
+      "available_duration_s": 2004.1122709504,
+      "welch_segments": 38,
+      "alias_correction_125MHz": false,
+      "channels": [
+        2,
+        3
+      ]
+    }
+  ]
+}

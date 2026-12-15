@@ -8,6 +8,7 @@ import re
 
 import matplotlib.pyplot as plt
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
@@ -59,6 +60,7 @@ def main():
 
     fig.tight_layout()
     out_path = os.path.join(os.path.dirname(__file__), "raw_overview.png")
+    annotate_beat_notes(fig, [(slot['label'], slot['path']) for slot in slots])
     fig.savefig(out_path, dpi=150)
     print(f"Saved {out_path}")
 

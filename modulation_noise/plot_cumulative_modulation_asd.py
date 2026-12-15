@@ -131,7 +131,7 @@ def load_measurements(files):
 
 
 def plot_measurements(measurements, output, title, ylabel, fmin, fmax,
-                      observable="(USB - LSB) / 2"):
+                      observable="(USB - LSB) / 2", reference_lines=()):
     base_labels = [
         (format_frequency(item["modulation"])
          if item["modulation"] is not None else run_name(item["path"]))
@@ -171,6 +171,12 @@ def plot_measurements(measurements, output, title, ylabel, fmin, fmax,
         plt.close(figure)
         raise ValueError("No finite, positive ASD samples remain in the requested range")
 
+    for value, label in reference_lines:
+        if not np.isfinite(value) or value <= 0:
+            raise ValueError(f"Reference-line value must be finite and positive: {value}")
+        axis.axhline(value, color="black", linestyle="--", linewidth=1.2,
+                     alpha=0.8, label=label)
+
     axis.set_title(f"{title}\nObservable: {observable}")
     axis.set_xlabel("Fourier frequency (Hz)")
     axis.set_ylabel(ylabel)
@@ -206,6 +212,18 @@ def main():
                         help="Equivalent timing-noise ASD PNG output")
     parser.add_argument("--fmin", type=float, help="Lowest plotted Fourier frequency in Hz")
     parser.add_argument("--fmax", type=float, help="Highest plotted Fourier frequency in Hz")
+    parser.add_argument(
+        "--benchmark-displacement-pm", type=float, default=1.0, metavar="PM",
+        help="Optical path-length ASD used for the timing benchmark (default: 1 pm/sqrt(Hz))",
+    )
+    parser.add_argument(
+        "--benchmark-wavelength-nm", type=float, default=1064.0, metavar="NM",
+        help="Laser wavelength used for the timing benchmark (default: 1064 nm)",
+    )
+    parser.add_argument(
+        "--benchmark-heterodyne-mhz", type=float, default=18.0, metavar="MHZ",
+        help="Heterodyne frequency used for the timing benchmark (default: 18 MHz)",
+    )
     args = parser.parse_args()
 
     if args.fmin is not None and args.fmin <= 0:
@@ -215,6 +233,9 @@ def main():
     if (args.fmin is not None and args.fmax is not None
             and args.fmin >= args.fmax):
         parser.error("--fmin must be lower than --fmax")
+    if min(args.benchmark_displacement_pm, args.benchmark_wavelength_nm,
+           args.benchmark_heterodyne_mhz) <= 0:
+        parser.error("Benchmark displacement, wavelength, and heterodyne frequency must be positive")
 
     frequency_files = find_asd_files(args.inputs, args.search_dir, FREQUENCY_SUFFIX)
     phase_files = find_asd_files(args.inputs, args.search_dir, PHASE_SUFFIX)
@@ -262,12 +283,27 @@ def main():
             if args.timing_output is not None
             else args.search_dir / "cumulative_usb_lsb_half_timing_asd.png"
         )
+        benchmark_timing_ps = (
+            args.benchmark_displacement_pm * 1e-12
+            / (args.benchmark_wavelength_nm * 1e-9)
+            / (args.benchmark_heterodyne_mhz * 1e6)
+            * 1e12
+        )
+        benchmark_label = f"{args.benchmark_displacement_pm:g} pm"
         plot_measurements(
             timing_measurements, timing_output,
-            "Equivalent modulation timing-noise ASD comparison",
+            "Cumulative modulation timing-jitter ASD",
             r"Timing ASD (ps/$\sqrt{\mathrm{Hz}}$)",
             args.fmin, args.fmax,
             observable=r"[(USB - LSB) / 2] / $\nu_m$",
+            reference_lines=((benchmark_timing_ps, benchmark_label),),
+        )
+        print(
+            "Timing benchmark: "
+            f"{args.benchmark_displacement_pm:g} pm/sqrt(Hz) optical path at "
+            f"{args.benchmark_wavelength_nm:g} nm and "
+            f"{args.benchmark_heterodyne_mhz:g} MHz = "
+            f"{benchmark_timing_ps:.9g} ps/sqrt(Hz)"
         )
     else:
         print("No compatible direct-phase ASD files found; skipped phase plot")

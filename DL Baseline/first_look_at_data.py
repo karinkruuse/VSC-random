@@ -1,4 +1,5 @@
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 from scipy.signal import detrend
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
@@ -127,6 +128,7 @@ for ax in axes[-1]:
     ax.set_xlabel('Time')
 
 plt.tight_layout()
+annotate_beat_notes(plt.gcf(), data)
 plt.savefig(f'plots/timeseries/first_look_{filename}.pdf', dpi=150)
 
 from scipy.signal import welch
@@ -158,4 +160,5 @@ for i, ch in enumerate(range(1, nr_of_channels + 1)):
     ax_fr.legend(fontsize=7)
 
 plt.tight_layout()
+annotate_beat_notes(plt.gcf(), data)
 plt.savefig(f'plots/asd/asd_{filename}.pdf', dpi=150)

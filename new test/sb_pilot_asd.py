@@ -10,6 +10,7 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 
 from delay_estimates import IN_NPZ, compute_asd
 
@@ -54,6 +55,7 @@ def main():
     ax_jit.legend(fontsize=8)
 
     fig.tight_layout()
+    annotate_beat_notes(fig, data)
     fig.savefig(OUT_PLOT, dpi=150)
     print(f"Saved {OUT_PLOT}")
 

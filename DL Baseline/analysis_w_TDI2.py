@@ -1,4 +1,5 @@
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 import matplotlib.pyplot as plt
 from scipy.signal import detrend, welch
 from pytdi.dsp import timeshift
@@ -153,5 +154,6 @@ plt.title(f'TDI ASD\noverall duration: {duration:.1f} s\nseconds cut from start/
 plt.grid(True, which='both', ls='--', alpha=0.5)
 plt.legend()
 plt.tight_layout()
+annotate_beat_notes(plt.gcf(), data)
 plt.savefig(f'plots/{filename}_tdi_asd.png', dpi=300)
 print(f"Plot saved to plots/{filename}_tdi_asd.png")

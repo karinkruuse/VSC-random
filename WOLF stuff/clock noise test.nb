@@ -1,0 +1,2392 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 14.2' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[     89560,       2384]
+NotebookOptionsPosition[     85674,       2330]
+NotebookOutlinePosition[     86081,       2346]
+CellTagsIndexPosition[     86038,       2343]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}], 
+    "="}], "*)"}], 
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{"Clock", "-", 
+     RowBox[{"noise", " ", 
+      RowBox[{"transfer", ":", "PDs"}]}]}], "->", 
+    RowBox[{
+     RowBox[{"delay", " ", "board"}], "->", "phasemeters"}]}], "*)"}], 
+  RowBox[{"(*", " ", 
+   RowBox[{
+    RowBox[{
+    "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}], 
+    "="}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{"ClearAll", "[", "\"\<Global`*\>\"", "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Display", " ", "names", " ", "for", " ", "the", " ", "time"}], "-", 
+     RowBox[{"dependent", " ", "quantities"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{
+       RowBox[{"deltaPhi", "[", "x_", "]"}], ",", "TraditionalForm"}], "]"}], 
+     ":=", 
+     RowBox[{"Row", "[", 
+      RowBox[{"{", 
+       RowBox[{"\"\<\[Delta]\[Phi]\>\"", ",", "\"\<(\>\"", ",", 
+        RowBox[{"TraditionalForm", "[", "x", "]"}], ",", "\"\<)\>\""}], "}"}],
+       "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{
+       RowBox[{"q1", "[", "x_", "]"}], ",", "TraditionalForm"}], "]"}], ":=", 
+     RowBox[{"Row", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Subscript", "[", 
+         RowBox[{"\"\<q\>\"", ",", "1"}], "]"}], ",", "\"\<(\>\"", ",", 
+        RowBox[{"TraditionalForm", "[", "x", "]"}], ",", "\"\<)\>\""}], "}"}],
+       "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{
+       RowBox[{"q2", "[", "x_", "]"}], ",", "TraditionalForm"}], "]"}], ":=", 
+     RowBox[{"Row", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"Subscript", "[", 
+         RowBox[{"\"\<q\>\"", ",", "2"}], "]"}], ",", "\"\<(\>\"", ",", 
+        RowBox[{"TraditionalForm", "[", "x", "]"}], ",", "\"\<)\>\""}], "}"}],
+       "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{
+       RowBox[{"eps", "[", "x_", "]"}], ",", "TraditionalForm"}], "]"}], ":=", 
+     RowBox[{"Row", "[", 
+      RowBox[{"{", 
+       RowBox[{"\"\<\[Epsilon]\>\"", ",", "\"\<(\>\"", ",", 
+        RowBox[{"TraditionalForm", "[", "x", "]"}], ",", "\"\<)\>\""}], "}"}],
+       "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{"fc", ",", "TraditionalForm"}], "]"}], ":=", 
+     RowBox[{"Subscript", "[", 
+      RowBox[{"\"\<f\>\"", ",", "\"\<c\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{"nu1", ",", "TraditionalForm"}], "]"}], ":=", 
+     RowBox[{"Subscript", "[", 
+      RowBox[{"\"\<\[Nu]\>\"", ",", "1"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{"nu2", ",", "TraditionalForm"}], "]"}], ":=", 
+     RowBox[{"Subscript", "[", 
+      RowBox[{"\"\<\[Nu]\>\"", ",", "2"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{"nuRef", ",", "TraditionalForm"}], "]"}], ":=", 
+     RowBox[{"Subscript", "[", 
+      RowBox[{"\"\<\[Nu]\>\"", ",", "\"\<ref\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Format", "[", 
+      RowBox[{"tau", ",", "TraditionalForm"}], "]"}], 
+     ":=", "\"\<\[Tau]\>\""}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"delay", "[", "expr_", "]"}], ":=", 
+     RowBox[{"expr", "/.", " ", 
+      RowBox[{"t", "->", 
+       RowBox[{"t", "-", "tau"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Simplify", " ", "while", " ", "treating", " ", "the", " ", "frequencies",
+      " ", "and", " ", "delay", " ", "as", " ", "real"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"simplify", "[", "expr_", "]"}], ":=", 
+     RowBox[{"FullSimplify", "[", 
+      RowBox[{
+       RowBox[{"Expand", "[", "expr", "]"}], ",", 
+       RowBox[{"Assumptions", "->", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"fc", ">", "0"}], ",", 
+          RowBox[{"nu1", ">", "0"}], ",", 
+          RowBox[{"nu2", ">", "0"}], ",", 
+          RowBox[{"nuRef", ">", "0"}], ",", 
+          RowBox[{"tau", ">", "0"}]}], "}"}]}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+    "A", " ", "helper", " ", "for", " ", "displaying", " ", "expressions"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"label_", ",", "expr_"}], "]"}], ":=", 
+     RowBox[{"(", 
+      RowBox[{
+       RowBox[{"Print", "[", 
+        RowBox[{"Column", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{"Style", "[", 
+             RowBox[{"label", ",", "Bold", ",", "14"}], "]"}], ",", 
+            RowBox[{"Style", "[", 
+             RowBox[{
+              RowBox[{"TraditionalForm", "[", 
+               RowBox[{"simplify", "[", "expr", "]"}], "]"}], ",", "16"}], 
+             "]"}]}], "}"}], ",", 
+          RowBox[{"Spacings", "->", "0.8"}]}], "]"}], "]"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"Print", "[", "\"\<\>\"", "]"}], ";"}], ")"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"2.", " ", "PD", " ", "signals"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+     "These", " ", "are", " ", "the", " ", "fluctuating", " ", "phases"}], ",", 
+     RowBox[{"without", " ", "their", " ", "nominal", " ", "frequency", " ", 
+      RowBox[{"ramps", "."}]}]}], "*)"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Carrier", " ", "phases"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"pdC1", "=", 
+     RowBox[{"deltaPhi", "[", "t", "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"pdC2", "=", 
+     RowBox[{"deltaPhi", "[", "t", "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Electrical", " ", "lower"}], "-", 
+     RowBox[{"sideband", " ", "phases"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"pdSB1", "=", 
+     RowBox[{
+      RowBox[{"deltaPhi", "[", "t", "]"}], "-", 
+      RowBox[{"nuRef", " ", 
+       RowBox[{"eps", "[", "t", "]"}]}], "+", 
+      RowBox[{"nu1", " ", 
+       RowBox[{"q1", "[", "t", "]"}]}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"pdSB2", "=", 
+     RowBox[{
+      RowBox[{"deltaPhi", "[", "t", "]"}], "-", 
+      RowBox[{"nuRef", " ", 
+       RowBox[{"eps", "[", "t", "]"}]}], "+", 
+      RowBox[{"nu2", " ", 
+       RowBox[{"q2", "[", "t", "]"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+   "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Corresponding", " ", "signal", " ", "frequencies", " ", "at", " ", "the",
+      " ", "PDs"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"fPdC1", "=", "fc"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"fPdC2", "=", "fc"}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"fPdSB1", "=", 
+     RowBox[{"fc", "-", "nuRef", "+", "nu1"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"fPdSB2", "=", 
+     RowBox[{"fc", "-", "nuRef", "+", "nu2"}]}], ";"}], "\[IndentingNewLine]",
+    "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PD1 carrier phase\>\"", ",", "pdC1"}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PD1 lower-sideband phase\>\"", ",", "pdSB1"}], "]"}], ";"}],
+    "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD2 lower-sideband phase\>\"", ",", "pdSB2"}], "]"}], 
+     ";"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD1 lower-sideband frequency\>\"", ",", "fPdSB1"}], "]"}], 
+     ";", "\n", 
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD2 lower-sideband frequency\>\"", ",", "fPdSB2"}], "]"}], 
+     ";"}], "\[IndentingNewLine]", "*)"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"3.", " ", "ADC", " ", "clock", " ", "contributions"}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"At", " ", "each", " ", 
+      RowBox[{"ADC", ":", 
+       RowBox[{"digitized", " ", "phase"}]}]}], "=", 
+     RowBox[{
+      RowBox[{"PD", " ", "phase"}], "-", 
+      RowBox[{"signal", " ", "frequency", "*", 
+       RowBox[{"eps", "[", "t", "]"}], " ", "The", " ", "delayed", " ", "ADC",
+        " ", "contribution", " ", "will", " ", "be", " ", "delayed", " ", 
+       "together", " ", "with", " ", "the", " ", "corresponding", " ", 
+       RowBox[{"signal", "."}]}]}]}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"adcC1", "=", 
+     RowBox[{"pdC1", "-", 
+      RowBox[{"fPdC1", " ", 
+       RowBox[{"eps", "[", "t", "]"}]}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"adcC2", "=", 
+     RowBox[{"pdC2", "-", 
+      RowBox[{"fPdC2", " ", 
+       RowBox[{"eps", "[", "t", "]"}]}]}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"adcSB1", "=", 
+     RowBox[{"pdSB1", "-", 
+      RowBox[{"fPdSB1", " ", 
+       RowBox[{"eps", "[", "t", "]"}]}]}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"adcSB2", "=", 
+     RowBox[{"pdSB2", "-", 
+      RowBox[{"fPdSB2", " ", 
+       RowBox[{"eps", "[", "t", "]"}]}]}]}], ";"}], "\[IndentingNewLine]", 
+   "\n", 
+   RowBox[{"(*", "\n", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD1 carrier after ADC\>\"", ",", "adcC1"}], "]"}], ";", 
+     "\n", 
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD2 carrier after ADC\>\"", ",", "adcC2"}], "]"}], ";"}], 
+    "\[IndentingNewLine]", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PD1 lower sideband after ADC\>\"", ",", "adcSB1"}], "]"}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD2 lower sideband after ADC\>\"", ",", "adcSB2"}], "]"}], 
+     ";"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"4.", " ", "Delay"}], "-", 
+     RowBox[{"board", " ", "mixing"}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Output", " ", "1"}], "=", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"delayed", " ", "PD2"}], "-", 
+       RowBox[{"local", " ", "PD1", " ", "Output", " ", "2"}]}], "=", 
+      RowBox[{
+       RowBox[{"delayed", " ", "PD1"}], "-", 
+       RowBox[{"local", " ", "PD2", " ", "A", " ", "board"}], "-", "clock", "-", 
+       RowBox[{
+       "referenced", " ", "digital", " ", "offset", " ", "fc", " ", "is", " ",
+         "added", " ", "to", " ", "produce", " ", "a", " ", "carrier", " ", 
+        "at", " ", 
+        RowBox[{"fc", ".", "Its"}], " ", "nominal", " ", "phase", " ", "ramp",
+         " ", "is", " ", "omitted", " ", 
+        RowBox[{"here", ".", "The"}], " ", "frequencies", " ", "below", " ", 
+        "are", " ", "the", " ", "resulting", " ", "output", " ", 
+        RowBox[{"frequencies", "."}]}]}]}]}], "*)"}], "\n", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "Fluctuating", " ", "phases", " ", "after", " ", "delay", " ", "and", " ",
+      "mixing"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"mixC1", "=", 
+     RowBox[{
+      RowBox[{"delay", "[", "adcC2", "]"}], "-", "adcC1"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"mixC2", "=", 
+     RowBox[{
+      RowBox[{"delay", "[", "adcC1", "]"}], "-", "adcC2"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"mixSB1", "=", 
+     RowBox[{
+      RowBox[{"delay", "[", "adcSB2", "]"}], "-", "adcSB1"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"mixSB2", "=", 
+     RowBox[{
+      RowBox[{"delay", "[", "adcSB1", "]"}], "-", "adcSB2"}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Output", " ", "carrier", " ", "frequencies"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"fOutC1", "=", "fc"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"fOutC2", "=", "fc"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Output", " ", "sideband", " ", "frequencies"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"fOutSB1", "=", 
+     RowBox[{"fc", "+", "nu2", "-", "nu1"}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{"USB", " ", "at", " ", "PM1"}], "*)"}], "\n", 
+   RowBox[{
+    RowBox[{"fOutSB2", "=", 
+     RowBox[{"fc", "+", "nu1", "-", "nu2"}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{"LSB", " ", "at", " ", "PM2"}], "*)"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Output 1 carrier after mixing\>\"", ",", "mixC1"}], "]"}], 
+    ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<Output 2 carrier after mixing\>\"", ",", "mixC2"}], "]"}], 
+     ";"}], "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Output 1 sideband after mixing\>\"", ",", "mixSB1"}], "]"}],
+     ";"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<Output 2 sideband after mixing\>\"", ",", "mixSB2"}], 
+      "]"}], ";"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<Output 1 sideband frequency\>\"", ",", "fOutSB1"}], "]"}], 
+     ";", "\n", 
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<Output 2 sideband frequency\>\"", ",", "fOutSB2"}], "]"}], 
+     ";"}], "\n", "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "5.", " ", "DAC", " ", "and", " ", "phasemeter", " ", "clock", " ", 
+     "contributions"}], "*)"}], "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"DAC", " ", 
+     RowBox[{"contribution", ":", 
+      RowBox[{
+       RowBox[{"+", "output"}], " ", "frequency", "*", 
+       RowBox[{"eps", "[", "t", "]"}], " ", "PM", " ", "contribution"}], ":", 
+      RowBox[{
+       RowBox[{"-", "output"}], " ", "frequency", "*", 
+       RowBox[{"q_i", "[", "t", "]"}]}]}]}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"phiC1", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"mixC1", "+", 
+       RowBox[{"fOutC1", " ", 
+        RowBox[{"eps", "[", "t", "]"}]}], "-", 
+       RowBox[{"fOutC1", " ", 
+        RowBox[{"q1", "[", "t", "]"}]}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"phiC2", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"mixC2", "+", 
+       RowBox[{"fOutC2", " ", 
+        RowBox[{"eps", "[", "t", "]"}]}], "-", 
+       RowBox[{"fOutC2", " ", 
+        RowBox[{"q2", "[", "t", "]"}]}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"phiSB1", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"mixSB1", "+", 
+       RowBox[{"fOutSB1", " ", 
+        RowBox[{"eps", "[", "t", "]"}]}], "-", 
+       RowBox[{"fOutSB1", " ", 
+        RowBox[{"q1", "[", "t", "]"}]}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"phiSB2", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"mixSB2", "+", 
+       RowBox[{"fOutSB2", " ", 
+        RowBox[{"eps", "[", "t", "]"}]}], "-", 
+       RowBox[{"fOutSB2", " ", 
+        RowBox[{"q2", "[", "t", "]"}]}]}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PM1 carrier readout\>\"", ",", "phiC1"}], "]"}], ";"}], 
+   "\n", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PM2 carrier readout\>\"", ",", "phiC2"}], "]"}], ";"}], 
+    "*)"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PM1 sideband readout: USB\>\"", ",", "phiSB1"}], "]"}], 
+    ";"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PM2 sideband readout: LSB\>\"", ",", "phiSB2"}], "]"}], 
+     ";"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"6.", " ", "Carrier"}], "-", 
+     RowBox[{"sideband", " ", "differences"}]}], "*)"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\n", "\n", 
+   RowBox[{
+    RowBox[{"sbMinusC1", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"phiSB1", "-", "phiC1"}], "]"}]}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"sbMinusC2", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"phiSB2", "-", "phiC2"}], "]"}]}], ";"}], "\n", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PM1: sideband - carrier\>\"", ",", "sbMinusC1"}], "]"}], 
+    ";"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PM2: sideband - carrier\>\"", ",", "sbMinusC2"}], "]"}], 
+     ";"}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"7.", " ", "Delayed", " ", "carrier", " ", "combinations"}], 
+    "*)"}], "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"carrierComb1", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"phiC1", "-", 
+       RowBox[{"delay", "[", "phiC2", "]"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"carrierComb2", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"phiC2", "-", 
+       RowBox[{"delay", "[", "phiC1", "]"}]}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Carrier combination 1: C1 - D C2\>\"", ",", 
+      "carrierComb1"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Carrier combination 2: C2 - D C1\>\"", ",", 
+      "carrierComb2"}], "]"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"8.", " ", "Clock"}], "-", 
+     RowBox[{"corrected", " ", "combinations"}]}], "*)"}], "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"corrected1", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"carrierComb1", "-", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"fc", "/", "nu2"}], ")"}], " ", "sbMinusC1"}]}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"corrected2", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"carrierComb2", "-", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"fc", "/", "nu1"}], ")"}], " ", "sbMinusC2"}]}], "]"}]}], 
+    ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Clock-corrected combination 1\>\"", ",", "corrected1"}], 
+     "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Clock-corrected combination 2\>\"", ",", "corrected2"}], 
+     "]"}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Difference of corrected combinations\>\"", ",", 
+      RowBox[{"corrected1", "-", "corrected2"}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+    "9.", " ", "Comparison", " ", "before", " ", "and", " ", "after", " ", 
+     "clock", " ", "correction"}], "*)"}], "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"beforeCorrection", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"carrierComb1", "-", "carrierComb2"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"afterCorrection", "=", 
+     RowBox[{"simplify", "[", 
+      RowBox[{"corrected1", "-", "corrected2"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Difference BEFORE clock correction\>\"", ",", 
+      "beforeCorrection"}], "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Difference AFTER clock correction\>\"", ",", 
+      "afterCorrection"}], "]"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\n", 
+   RowBox[{"(*", 
+    RowBox[{"10.", " ", 
+     RowBox[{"Optional", ":", 
+      RowBox[{
+      "assume", " ", "PM1", " ", "and", " ", "board", " ", "follow", " ", 
+       "the", " ", "same", " ", "clock"}]}]}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"This", " ", "substitutes", " ", 
+       RowBox[{"eps", "[", "x", "]"}]}], "->", 
+      RowBox[{"q1", "[", "x", "]"}]}], ",", 
+     RowBox[{"including", " ", "at", " ", "delayed", " ", 
+      RowBox[{"times", ".", "The"}], " ", "original", " ", "expressions", " ",
+       "above", " ", "remain", " ", 
+      RowBox[{"unchanged", "."}]}]}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"sameClockRule", "=", 
+     RowBox[{
+      RowBox[{"eps", "[", "x_", "]"}], ":>", 
+      RowBox[{"q1", "[", "x", "]"}]}]}], ";"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PM1 sideband - carrier, with eps = q1\>\"", ",", 
+      RowBox[{"sbMinusC1", "/.", " ", "sameClockRule"}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<PM2 sideband - carrier, with eps = q1\>\"", ",", 
+      RowBox[{"sbMinusC2", "/.", " ", "sameClockRule"}]}], "]"}], ";"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{
+    RowBox[{"show", "[", 
+     RowBox[{"\"\<Difference before correction, with eps = q1\>\"", ",", 
+      RowBox[{"beforeCorrection", "/.", " ", "sameClockRule"}]}], "]"}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"11.", " ", 
+     RowBox[{"Optional", ":", 
+      RowBox[{"numerical", " ", "frequencies"}]}]}], "*)"}], "\n", 
+   RowBox[{"(*", " ", 
+    RowBox[{
+     RowBox[{
+     "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+       "===", "===", "===", "===", "===", "===", "===", "===", "===", "==="}],
+      "="}], "*)"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"Frequencies", " ", "are", " ", "entered", " ", "in", " ", 
+       RowBox[{"Hz", ".", "Uncomment"}], " ", "this", " ", "block", " ", "to",
+        " ", "display", " ", "the", " ", "numerical", " ", "beatnote", " ", 
+       RowBox[{"frequencies", ".", "frequencyValues"}]}], "=", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"fc", "->", 
+         RowBox[{"14.5", "*", 
+          RowBox[{"10", "^", "6"}]}]}], ",", 
+        RowBox[{"nu1", "->", 
+         RowBox[{"95", "*", 
+          RowBox[{"10", "^", "6"}]}]}], ",", 
+        RowBox[{"nu2", "->", 
+         RowBox[{"96", "*", 
+          RowBox[{"10", "^", "6"}]}]}], ",", 
+        RowBox[{"nuRef", "->", 
+         RowBox[{"100", "*", 
+          RowBox[{"10", "^", "6"}]}]}]}], "}"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD1 LSB frequency [Hz]\>\"", ",", 
+       RowBox[{"fPdSB1", "/.", " ", "frequencyValues"}]}], "]"}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PD2 LSB frequency [Hz]\>\"", ",", 
+       RowBox[{"fPdSB2", "/.", " ", "frequencyValues"}]}], "]"}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PM1 USB frequency [Hz]\>\"", ",", 
+       RowBox[{"fOutSB1", "/.", " ", "frequencyValues"}]}], "]"}], ";", 
+     "\[IndentingNewLine]", 
+     RowBox[{"show", "[", 
+      RowBox[{"\"\<PM2 LSB frequency [Hz]\>\"", ",", 
+       RowBox[{"fOutSB2", "/.", " ", "frequencyValues"}]}], "]"}], ";"}], 
+    "*)"}]}]}]], "Input",
+ CellChangeTimes->{{4.005715678718666*^9, 4.005715678718666*^9}, 
+   4.005716115207615*^9, {4.0057170786230373`*^9, 4.005717151816124*^9}, {
+   4.0057175821793785`*^9, 4.0057176030041256`*^9}, {4.005717973093273*^9, 
+   4.005717979444971*^9}, {4.0057213939778957`*^9, 4.0057214598419075`*^9}, {
+   4.0057215069535694`*^9, 4.0057215396403465`*^9}, {4.0057216407540073`*^9, 
+   4.005721656946783*^9}},
+ CellLabel->
+  "In[864]:=",ExpressionUUID->"4d375853-f5cb-c240-815a-f995ba240ef4"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PD1 carrier phase\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        FormBox[
+         TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", "t", "\")\""},
+          "RowDefault"],
+         TraditionalForm],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662066593*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"ce50a57e-9066-e242-a994-35cd8c7f73db"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620687656`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"f60d057e-0238-dd42-8092-5d4f3d6bb8e0"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PD1 lower-sideband phase\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"\[Nu]\"\>", "1"],
+           TraditionalForm], " ", 
+          FormBox[
+           TemplateBox[{
+             SubscriptBox["\"q\"", "1"], "\"(\"", 
+             TagBox[
+              FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+              True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "-", 
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"\[Nu]\"\>", "\<\"ref\"\>"],
+           TraditionalForm], " ", 
+          FormBox[
+           TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+             TagBox[
+              FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+              True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620707703`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"be698d93-4153-eb43-9748-aa141c24453b"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662071768*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"20473ae5-ad5d-8445-966d-18ddde464586"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PD1 lower sideband after ADC\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"(", 
+            RowBox[{
+             FormBox[
+              SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+              TraditionalForm], "+", 
+             FormBox[
+              SubscriptBox["\<\"\[Nu]\"\>", "1"],
+              TraditionalForm]}], ")"}]}], " ", 
+          FormBox[
+           TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+             TagBox[
+              FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+              True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"\[Nu]\"\>", "1"],
+           TraditionalForm], " ", 
+          FormBox[
+           TemplateBox[{
+             SubscriptBox["\"q\"", "1"], "\"(\"", 
+             TagBox[
+              FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+              True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620737686`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"8d1924b8-e734-164e-8646-2066a8687e0b"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.00572166207477*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"926c3649-be7b-9743-b4b5-cf2ff247b39b"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Output 1 carrier after mixing\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+           TraditionalForm], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                True], "\")\""},
+              "RowDefault"],
+             TraditionalForm], "-", 
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm],
+                 TraditionalForm, Editable -> True], "\")\""},
+              "RowDefault"],
+             TraditionalForm]}], ")"}]}], "+", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+             TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662076769*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"a8dc9fcd-8af9-e043-ba31-86107b58b5bd"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620782776`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"c483eb4f-8f03-e441-a336-0c349c88bbca"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Output 1 sideband after mixing\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"(", 
+            RowBox[{
+             FormBox[
+              SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+              TraditionalForm], "+", 
+             FormBox[
+              SubscriptBox["\<\"\[Nu]\"\>", "2"],
+              TraditionalForm]}], ")"}]}], " ", 
+          FormBox[
+           TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+             TagBox[
+              FormBox[
+               RowBox[{"t", "-", 
+                 FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+              TraditionalForm, Editable -> True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            FormBox[
+             SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+             TraditionalForm], "+", 
+            FormBox[
+             SubscriptBox["\<\"\[Nu]\"\>", "1"],
+             TraditionalForm]}], ")"}], " ", 
+          FormBox[
+           TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+             TagBox[
+              FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+              True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"\[Nu]\"\>", "2"],
+           TraditionalForm], " ", 
+          FormBox[
+           TemplateBox[{
+             SubscriptBox["\"q\"", "2"], "\"(\"", 
+             TagBox[
+              FormBox[
+               RowBox[{"t", "-", 
+                 FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+              TraditionalForm, Editable -> True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "-", 
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"\[Nu]\"\>", "1"],
+           TraditionalForm], " ", 
+          FormBox[
+           TemplateBox[{
+             SubscriptBox["\"q\"", "1"], "\"(\"", 
+             TagBox[
+              FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+              True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+             TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662079275*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"0a1a73ad-d7aa-8043-b3bb-d7cc04c5646b"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620817814`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"68ede04b-45df-4142-b073-69d246e95cf8"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PM1 carrier readout\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+           TraditionalForm], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"-", 
+             FormBox[
+              TemplateBox[{
+                SubscriptBox["\"q\"", "1"], "\"(\"", 
+                TagBox[
+                 FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                 True], "\")\""},
+               "RowDefault"],
+              TraditionalForm]}], "-", 
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm],
+                 TraditionalForm, Editable -> True], "\")\""},
+              "RowDefault"],
+             TraditionalForm], "+", 
+            RowBox[{"2", " ", 
+             FormBox[
+              TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+                TagBox[
+                 FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                 True], "\")\""},
+               "RowDefault"],
+              TraditionalForm]}]}], ")"}]}], "+", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+             TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662082781*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"88de7c3e-ac7b-dc46-a397-08649ed6d7bb"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662085287*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"d0c4c4d5-a13a-fe43-b9ca-58a536cb09dd"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PM1 sideband readout: USB\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          RowBox[{"-", 
+           RowBox[{"(", 
+            RowBox[{
+             FormBox[
+              SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+              TraditionalForm], "+", 
+             FormBox[
+              SubscriptBox["\<\"\[Nu]\"\>", "2"],
+              TraditionalForm]}], ")"}]}], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            FormBox[
+             TemplateBox[{
+               SubscriptBox["\"q\"", "1"], "\"(\"", 
+               TagBox[
+                FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                True], "\")\""},
+              "RowDefault"],
+             TraditionalForm], "+", 
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm],
+                 TraditionalForm, Editable -> True], "\")\""},
+              "RowDefault"],
+             TraditionalForm]}], ")"}]}], "+", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{
+            RowBox[{"2", " ", 
+             FormBox[
+              SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+              TraditionalForm]}], "+", 
+            FormBox[
+             SubscriptBox["\<\"\[Nu]\"\>", "2"],
+             TraditionalForm]}], ")"}], " ", 
+          FormBox[
+           TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+             TagBox[
+              FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+              True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"\[Nu]\"\>", "2"],
+           TraditionalForm], " ", 
+          FormBox[
+           TemplateBox[{
+             SubscriptBox["\"q\"", "2"], "\"(\"", 
+             TagBox[
+              FormBox[
+               RowBox[{"t", "-", 
+                 FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+              TraditionalForm, Editable -> True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "+", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+             TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662086809*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"2d3817c7-2442-454f-a173-e5aa19d29779"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620873184`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"0922aeb1-2f3e-6b4c-be1e-156dff0de921"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PM1: sideband - carrier\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         FormBox[
+          SubscriptBox["\<\"\[Nu]\"\>", "2"],
+          TraditionalForm], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "2"], "\"(\"", 
+              TagBox[
+               FormBox[
+                RowBox[{"t", "-", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+               TraditionalForm, Editable -> True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "-", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "1"], "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "-", 
+           FormBox[
+            TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+              TagBox[
+               FormBox[
+                RowBox[{"t", "-", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+               TraditionalForm, Editable -> True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "+", 
+           FormBox[
+            TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm]}], ")"}]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662089731*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"0fca3480-f4a0-aa48-8506-8508db58c7d0"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620917377`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"6db8f511-c6a8-7745-89f1-9dc6493ce4d2"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Carrier combination 1: C1 - D C2\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+           TraditionalForm], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            FormBox[
+             TemplateBox[{
+               SubscriptBox["\"q\"", "2"], "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm],
+                 TraditionalForm, Editable -> True], "\")\""},
+              "RowDefault"],
+             TraditionalForm], "-", 
+            FormBox[
+             TemplateBox[{
+               SubscriptBox["\"q\"", "1"], "\"(\"", 
+               TagBox[
+                FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                True], "\")\""},
+              "RowDefault"],
+             TraditionalForm], "+", 
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   RowBox[{"2", " ", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+                 TraditionalForm], TraditionalForm, Editable -> True], 
+               "\")\""},
+              "RowDefault"],
+             TraditionalForm], "-", 
+            RowBox[{"3", " ", 
+             FormBox[
+              TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+                TagBox[
+                 FormBox[
+                  RowBox[{"t", "-", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}], 
+                  TraditionalForm], TraditionalForm, Editable -> True], 
+                "\")\""},
+               "RowDefault"],
+              TraditionalForm]}], "+", 
+            RowBox[{"2", " ", 
+             FormBox[
+              TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+                TagBox[
+                 FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                 True], "\")\""},
+               "RowDefault"],
+              TraditionalForm]}]}], ")"}]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                RowBox[{"2", " ", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+              TraditionalForm], TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "+", 
+         RowBox[{"2", " ", 
+          FormBox[
+           TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+             TagBox[
+              FormBox[
+               RowBox[{"t", "-", 
+                 FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+              TraditionalForm, Editable -> True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662092737*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"1b2f9132-7fe4-364a-a2bb-6d76c82f1caf"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662095251*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"c5ef70d1-43d6-0145-8a74-0b884df5908b"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Carrier combination 2: C2 - D C1\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+           TraditionalForm], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            FormBox[
+             TemplateBox[{
+               SubscriptBox["\"q\"", "1"], "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm],
+                 TraditionalForm, Editable -> True], "\")\""},
+              "RowDefault"],
+             TraditionalForm], "-", 
+            FormBox[
+             TemplateBox[{
+               SubscriptBox["\"q\"", "2"], "\"(\"", 
+               TagBox[
+                FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                True], "\")\""},
+              "RowDefault"],
+             TraditionalForm], "+", 
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   RowBox[{"2", " ", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+                 TraditionalForm], TraditionalForm, Editable -> True], 
+               "\")\""},
+              "RowDefault"],
+             TraditionalForm], "-", 
+            RowBox[{"3", " ", 
+             FormBox[
+              TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+                TagBox[
+                 FormBox[
+                  RowBox[{"t", "-", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}], 
+                  TraditionalForm], TraditionalForm, Editable -> True], 
+                "\")\""},
+               "RowDefault"],
+              TraditionalForm]}], "+", 
+            RowBox[{"2", " ", 
+             FormBox[
+              TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+                TagBox[
+                 FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                 True], "\")\""},
+               "RowDefault"],
+              TraditionalForm]}]}], ")"}]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                RowBox[{"2", " ", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+              TraditionalForm], TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "+", 
+         RowBox[{"2", " ", 
+          FormBox[
+           TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+             TagBox[
+              FormBox[
+               RowBox[{"t", "-", 
+                 FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+              TraditionalForm, Editable -> True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216620972157`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"89c1e37f-8538-c94b-93dd-f23b6a133e1d"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662098734*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"9524700c-f220-0547-951f-7e787cf49d39"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Clock-corrected combination 1\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+           TraditionalForm], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   RowBox[{"2", " ", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+                 TraditionalForm], TraditionalForm, Editable -> True], 
+               "\")\""},
+              "RowDefault"],
+             TraditionalForm], "-", 
+            RowBox[{"2", " ", 
+             FormBox[
+              TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+                TagBox[
+                 FormBox[
+                  RowBox[{"t", "-", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}], 
+                  TraditionalForm], TraditionalForm, Editable -> True], 
+                "\")\""},
+               "RowDefault"],
+              TraditionalForm]}], "+", 
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                True], "\")\""},
+              "RowDefault"],
+             TraditionalForm]}], ")"}]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                RowBox[{"2", " ", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+              TraditionalForm], TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "+", 
+         RowBox[{"2", " ", 
+          FormBox[
+           TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+             TagBox[
+              FormBox[
+               RowBox[{"t", "-", 
+                 FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+              TraditionalForm, Editable -> True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621007347`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"cb31aa77-b3c1-8346-96b7-6dbc3bae8f0b"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621027336`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"705cb232-f5b9-5142-adec-224eb27cf3f8"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Clock-corrected combination 2\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         RowBox[{
+          FormBox[
+           SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+           TraditionalForm], " ", 
+          RowBox[{"(", 
+           RowBox[{
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   RowBox[{"2", " ", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+                 TraditionalForm], TraditionalForm, Editable -> True], 
+               "\")\""},
+              "RowDefault"],
+             TraditionalForm], "-", 
+            RowBox[{"2", " ", 
+             FormBox[
+              TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+                TagBox[
+                 FormBox[
+                  RowBox[{"t", "-", 
+                    FormBox["\"\[Tau]\"", TraditionalForm]}], 
+                  TraditionalForm], TraditionalForm, Editable -> True], 
+                "\")\""},
+               "RowDefault"],
+              TraditionalForm]}], "+", 
+            FormBox[
+             TemplateBox[{"\"\[Epsilon]\"", "\"(\"", 
+               TagBox[
+                FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+                True], "\")\""},
+              "RowDefault"],
+             TraditionalForm]}], ")"}]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox[
+              RowBox[{"t", "-", 
+                RowBox[{"2", " ", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}]}], 
+              TraditionalForm], TraditionalForm, Editable -> True], "\")\""},
+           "RowDefault"],
+          TraditionalForm], "+", 
+         RowBox[{"2", " ", 
+          FormBox[
+           TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+             TagBox[
+              FormBox[
+               RowBox[{"t", "-", 
+                 FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+              TraditionalForm, Editable -> True], "\")\""},
+            "RowDefault"],
+           TraditionalForm]}], "-", 
+         FormBox[
+          TemplateBox[{"\"\[Delta]\[Phi]\"", "\"(\"", 
+            TagBox[
+             FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+             True], "\")\""},
+           "RowDefault"],
+          TraditionalForm]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662103733*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"6539486c-378d-4e48-8839-036be056477d"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662105734*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"436b49ea-8ea3-1f47-8474-5766b2e8f842"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Difference of corrected combinations\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox["0",
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662107239*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"a52d7579-52d4-834c-943a-b71f9bad8632"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621084137`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"99123ac5-e292-e145-b87c-84656fe45a61"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Difference BEFORE clock correction\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         FormBox[
+          SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+          TraditionalForm], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", 
+            FormBox[
+             TemplateBox[{
+               SubscriptBox["\"q\"", "1"], "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm],
+                 TraditionalForm, Editable -> True], "\")\""},
+              "RowDefault"],
+             TraditionalForm]}], "+", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "2"], "\"(\"", 
+              TagBox[
+               FormBox[
+                RowBox[{"t", "-", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+               TraditionalForm, Editable -> True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "-", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "1"], "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "+", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "2"], "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm]}], ")"}]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662109743*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"fac094d3-467c-a741-9b2b-8bc9fb4ef865"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621107464`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"4fe8eda6-b845-5c48-8179-4c4d0fb7896d"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Difference AFTER clock correction\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox["0",
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662111744*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"748b6063-ee60-0045-88aa-02d203436498"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621137447`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"0e3dcdfd-07b5-3f4f-8b23-b2b617736f92"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PM1 sideband - carrier, with eps = q1\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         FormBox[
+          SubscriptBox["\<\"\[Nu]\"\>", "2"],
+          TraditionalForm], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "2"], "\"(\"", 
+              TagBox[
+               FormBox[
+                RowBox[{"t", "-", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+               TraditionalForm, Editable -> True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "-", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "1"], "\"(\"", 
+              TagBox[
+               FormBox[
+                RowBox[{"t", "-", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+               TraditionalForm, Editable -> True], "\")\""},
+             "RowDefault"],
+            TraditionalForm]}], ")"}]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621147423`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"fecaa0af-d2d4-b749-87c8-2410cd4ba7bb"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621162453`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"806872cb-9e08-ae41-b8b3-980cdf64471f"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"PM2 sideband - carrier, with eps = q1\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         FormBox[
+          SubscriptBox["\<\"\[Nu]\"\>", "1"],
+          TraditionalForm], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "1"], "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "-", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "2"], "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm]}], ")"}]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662117264*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"41b4ed6c-ca5f-fc4f-aab1-88118b12c27d"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621192665`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"337cae40-abf6-774e-b195-e40559e77f72"],
+
+Cell[BoxData[
+ TagBox[GridBox[{
+    {
+     StyleBox["\<\"Difference before correction, with eps = q1\"\>",
+      StripOnInput->False,
+      FontSize->14,
+      FontWeight->Bold]},
+    {
+     StyleBox[
+      TagBox[
+       FormBox[
+        RowBox[{
+         FormBox[
+          SubscriptBox["\<\"f\"\>", "\<\"c\"\>"],
+          TraditionalForm], " ", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{"-", 
+            FormBox[
+             TemplateBox[{
+               SubscriptBox["\"q\"", "1"], "\"(\"", 
+               TagBox[
+                FormBox[
+                 RowBox[{"t", "-", 
+                   FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm],
+                 TraditionalForm, Editable -> True], "\")\""},
+              "RowDefault"],
+             TraditionalForm]}], "+", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "2"], "\"(\"", 
+              TagBox[
+               FormBox[
+                RowBox[{"t", "-", 
+                  FormBox["\"\[Tau]\"", TraditionalForm]}], TraditionalForm], 
+               TraditionalForm, Editable -> True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "-", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "1"], "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm], "+", 
+           FormBox[
+            TemplateBox[{
+              SubscriptBox["\"q\"", "2"], "\"(\"", 
+              TagBox[
+               FormBox["t", TraditionalForm], TraditionalForm, Editable -> 
+               True], "\")\""},
+             "RowDefault"],
+            TraditionalForm]}], ")"}]}],
+        TraditionalForm],
+       TraditionalForm,
+       Editable->True],
+      StripOnInput->False,
+      FontSize->16]}
+   },
+   DefaultBaseStyle->"Column",
+   GridBoxAlignment->{"Columns" -> {{Left}}},
+   GridBoxItemSize->{"Columns" -> {{Automatic}}, "Rows" -> {{Automatic}}},
+   GridBoxSpacings->{"Columns" -> {{Automatic}}, "Rows" -> {{0.8}}}],
+  "Column"]], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.005721662120268*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"b529b145-d72f-e647-98d2-50dc725d60c0"],
+
+Cell[BoxData["\<\"\"\>"], "Print",
+ CellChangeTimes->{
+  4.00571568123921*^9, 4.005716117397831*^9, 4.005717080357752*^9, 
+   4.0057171297685413`*^9, 4.0057175579266777`*^9, 4.0057176062496986`*^9, 
+   4.0057179817709312`*^9, {4.005721400700693*^9, 4.00572142638027*^9}, 
+   4.005721461731783*^9, {4.0057215195585575`*^9, 4.0057215407354393`*^9}, 
+   4.0057216621212673`*^9},
+ CellLabel->
+  "During evaluation of \
+In[864]:=",ExpressionUUID->"2dd8ee57-86dc-e445-aa09-5c2cafd83858"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{1920, 1012},
+WindowMargins->{{Automatic, 1914.5}, {Automatic, -5.5}},
+FrontEndVersion->"14.2 for Microsoft Windows (64-bit) (March 14, 2025)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"81b89cda-83a6-0c46-9c00-d5cb57611583"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 29395, 749, 3871, "Input",ExpressionUUID->"4d375853-f5cb-c240-815a-f995ba240ef4"],
+Cell[CellGroupData[{
+Cell[29996, 775, 1159, 34, 43, "Print",ExpressionUUID->"ce50a57e-9066-e242-a994-35cd8c7f73db"],
+Cell[31158, 811, 481, 9, 22, "Print",ExpressionUUID->"f60d057e-0238-dd42-8092-5d4f3d6bb8e0"],
+Cell[31642, 822, 2097, 61, 43, "Print",ExpressionUUID->"be698d93-4153-eb43-9748-aa141c24453b"],
+Cell[33742, 885, 479, 9, 22, "Print",ExpressionUUID->"20473ae5-ad5d-8445-966d-18ddde464586"],
+Cell[34224, 896, 2295, 67, 44, "Print",ExpressionUUID->"8d1924b8-e734-164e-8646-2066a8687e0b"],
+Cell[36522, 965, 478, 9, 22, "Print",ExpressionUUID->"926c3649-be7b-9743-b4b5-cf2ff247b39b"],
+Cell[37003, 976, 2467, 69, 44, "Print",ExpressionUUID->"a8dc9fcd-8af9-e043-ba31-86107b58b5bd"],
+Cell[39473, 1047, 481, 9, 22, "Print",ExpressionUUID->"c483eb4f-8f03-e441-a336-0c349c88bbca"],
+Cell[39957, 1058, 3773, 108, 44, "Print",ExpressionUUID->"0a1a73ad-d7aa-8043-b3bb-d7cc04c5646b"],
+Cell[43733, 1168, 481, 9, 22, "Print",ExpressionUUID->"68ede04b-45df-4142-b073-69d246e95cf8"],
+Cell[44217, 1179, 2833, 79, 44, "Print",ExpressionUUID->"88de7c3e-ac7b-dc46-a397-08649ed6d7bb"],
+Cell[47053, 1260, 479, 9, 22, "Print",ExpressionUUID->"d0c4c4d5-a13a-fe43-b9ca-58a536cb09dd"],
+Cell[47535, 1271, 3770, 107, 44, "Print",ExpressionUUID->"2d3817c7-2442-454f-a173-e5aa19d29779"],
+Cell[51308, 1380, 481, 9, 22, "Print",ExpressionUUID->"0922aeb1-2f3e-6b4c-be1e-156dff0de921"],
+Cell[51792, 1391, 2490, 70, 43, "Print",ExpressionUUID->"0fca3480-f4a0-aa48-8506-8508db58c7d0"],
+Cell[54285, 1463, 481, 9, 22, "Print",ExpressionUUID->"6db8f511-c6a8-7745-89f1-9dc6493ce4d2"],
+Cell[54769, 1474, 4111, 112, 44, "Print",ExpressionUUID->"1b2f9132-7fe4-364a-a2bb-6d76c82f1caf"],
+Cell[58883, 1588, 479, 9, 22, "Print",ExpressionUUID->"c5ef70d1-43d6-0145-8a74-0b884df5908b"],
+Cell[59365, 1599, 4113, 112, 44, "Print",ExpressionUUID->"89c1e37f-8538-c94b-93dd-f23b6a133e1d"],
+Cell[63481, 1713, 479, 9, 22, "Print",ExpressionUUID->"9524700c-f220-0547-951f-7e787cf49d39"],
+Cell[63963, 1724, 3377, 93, 44, "Print",ExpressionUUID->"cb31aa77-b3c1-8346-96b7-6dbc3bae8f0b"],
+Cell[67343, 1819, 481, 9, 22, "Print",ExpressionUUID->"705cb232-f5b9-5142-adec-224eb27cf3f8"],
+Cell[67827, 1830, 3375, 93, 44, "Print",ExpressionUUID->"6539486c-378d-4e48-8839-036be056477d"],
+Cell[71205, 1925, 479, 9, 22, "Print",ExpressionUUID->"436b49ea-8ea3-1f47-8474-5766b2e8f842"],
+Cell[71687, 1936, 1045, 30, 42, "Print",ExpressionUUID->"a52d7579-52d4-834c-943a-b71f9bad8632"],
+Cell[72735, 1968, 481, 9, 22, "Print",ExpressionUUID->"99123ac5-e292-e145-b87c-84656fe45a61"],
+Cell[73219, 1979, 2592, 73, 44, "Print",ExpressionUUID->"fac094d3-467c-a741-9b2b-8bc9fb4ef865"],
+Cell[75814, 2054, 481, 9, 22, "Print",ExpressionUUID->"4fe8eda6-b845-5c48-8179-4c4d0fb7896d"],
+Cell[76298, 2065, 1042, 30, 42, "Print",ExpressionUUID->"748b6063-ee60-0045-88aa-02d203436498"],
+Cell[77343, 2097, 481, 9, 22, "Print",ExpressionUUID->"0e3dcdfd-07b5-3f4f-8b23-b2b617736f92"],
+Cell[77827, 2108, 1972, 56, 43, "Print",ExpressionUUID->"fecaa0af-d2d4-b749-87c8-2410cd4ba7bb"],
+Cell[79802, 2166, 481, 9, 22, "Print",ExpressionUUID->"806872cb-9e08-ae41-b8b3-980cdf64471f"],
+Cell[80286, 2177, 1788, 52, 43, "Print",ExpressionUUID->"41b4ed6c-ca5f-fc4f-aab1-88118b12c27d"],
+Cell[82077, 2231, 481, 9, 22, "Print",ExpressionUUID->"337cae40-abf6-774e-b195-e40559e77f72"],
+Cell[82561, 2242, 2601, 73, 44, "Print",ExpressionUUID->"b529b145-d72f-e647-98d2-50dc725d60c0"],
+Cell[85165, 2317, 481, 9, 22, "Print",ExpressionUUID->"2dd8ee57-86dc-e445-aa09-5c2cafd83858"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+

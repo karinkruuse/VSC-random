@@ -1,0 +1,32 @@
+{
+  "dataset": "ADS250_DAC125_20261124_101804",
+  "reference_mean_Hz": 9999992.289184993,
+  "mean_DAC_Hz_from_SYSREF_ratio": 124999903.61481242,
+  "source_frequency_range_Hz": [
+    69999983.50604387,
+    69999984.96307835
+  ],
+  "measured_frequency_relationships": {
+    "2": {
+      "DAC_SYSREF_ratio_median": 12.500000000009718,
+      "DAC_SYSREF_ratio_std": 2.0315854834044377e-09,
+      "nominal_DAC_Hz_minus_measured_mean_DAC_Hz": 96.38518758118153
+    },
+    "3": {
+      "DAC_SYSREF_ratio_median": 12.500000000009614,
+      "DAC_SYSREF_ratio_std": 2.0315674308395538e-09,
+      "nominal_DAC_Hz_minus_measured_mean_DAC_Hz": 96.38518758118153
+    }
+  },
+  "synthetic_checks": {
+    "RF_frequency_variation_Hz_peak_to_peak": 19999.999996364117,
+    "corrected_residual_max_abs_cycles": 1.9141951931947854e-13,
+    "reference_phase_origin_test_max_change_cycles": 1.036826428377163e-10,
+    "previous_nominal125_residual_std_cycles": 1.3631293850783288e-07,
+    "checks": "passed"
+  },
+  "corrected_model": "-phi_image + 12.5*phi_SYSREF - D(phi_input) - nu_input_delayed*(q-D(q)); detrend at end",
+  "q_definition": "phi_SYSREF / fixed measured mean SYSREF carrier",
+  "frequency_binning": false,
+  "spectral_segments": 1
+}

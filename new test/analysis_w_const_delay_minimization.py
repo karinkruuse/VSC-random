@@ -1,4 +1,5 @@
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 import matplotlib.pyplot as plt
 from scipy.signal import detrend, welch
 from scipy.optimize import minimize_scalar
@@ -159,6 +160,7 @@ if False:
     plt.ylabel('Integrated PSD')
     plt.legend()
     plt.tight_layout()
+    annotate_beat_notes(plt.gcf(), channels, roles={1: 'input', 3: 'delayed output', 'pt': 'pilot', 'sb': 'sideband'})
     plt.savefig(f'plots/{filename}_delay_scan.png', dpi=200)
 
 # ── 9. FINAL ASD ──────────────────────────────────────────────────────────
@@ -183,4 +185,5 @@ plt.grid(True, which='both', ls='--', alpha=0.5)
 plt.legend()
 
 plt.tight_layout()
+annotate_beat_notes(plt.gcf(), channels, roles={1: 'input', 3: 'delayed output', 'pt': 'pilot', 'sb': 'sideband'})
 plt.savefig(f'plots/{filename}_opt_const_delay.png', dpi=300)

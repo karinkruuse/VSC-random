@@ -1,0 +1,31 @@
+{
+  "sources": [
+    {
+      "dataset": "ADS250_DAC125_20261124_164607",
+      "selected_duration_s": 244.9473536000184,
+      "delays_s": {
+        "2": 6.100015953724444,
+        "3": 6.100015483242745
+      }
+    },
+    {
+      "dataset": "ADS250_DAC125_20261124_101804",
+      "selected_duration_s": 244.9473536000184,
+      "delays_s": {
+        "2": 6.100025673540551,
+        "3": 6.100025167249361
+      }
+    }
+  ],
+  "periodogram_window": "hann",
+  "spectral_segments": 1,
+  "frequency_binning": false,
+  "welch_averaging_in_reported_spectra": false,
+  "delay_fit_band_Hz": [
+    0.1,
+    5
+  ],
+  "empirical_transfer_correction": false,
+  "alias_phase_model": "-image phase + 12.5 * SYSREF phase",
+  "reference_timing_model": "SYSREF phase / fixed measured mean SYSREF frequency"
+}

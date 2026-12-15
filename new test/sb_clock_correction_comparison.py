@@ -12,6 +12,7 @@ import os
 
 import matplotlib.pyplot as plt
 import numpy as np
+from plot_frequency_labels import annotate_beat_notes
 
 from delay_estimates import IN_NPZ, clock_noise_correct, compute_asd, cost, residual_for_delay
 
@@ -89,6 +90,7 @@ def main():
     ax_time.legend(fontsize=8)
 
     fig.tight_layout()
+    annotate_beat_notes(fig, data)
     fig.savefig(OUT_PLOT, dpi=150)
     print(f"\nSaved {OUT_PLOT}")
 

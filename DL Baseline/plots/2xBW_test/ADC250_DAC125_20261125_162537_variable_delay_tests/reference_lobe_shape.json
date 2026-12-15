@@ -1,0 +1,64 @@
+{
+  "ADC250_DAC125_20261125_162537": {
+    "delay_s": 6.1000070143612355,
+    "duration_s": 58874.87482266042,
+    "DAC_RF_over_ADC_RF": 0.7857133203955962,
+    "models": {
+      "shared_reference_sum": {
+        "parameters_logA_slope_logFloor": [
+          -3.386706074905758,
+          -1.018993708463786,
+          -3.9926297072934127
+        ],
+        "mean_negative_log_likelihood": -6.04089111768331
+      },
+      "equal_RF_difference": {
+        "parameters_logA_slope_logFloor": [
+          -5.645622980798933,
+          -2.2584215381185317,
+          -2.910255795769009
+        ],
+        "mean_negative_log_likelihood": -5.629610047109214
+      },
+      "no_comb": {
+        "parameters_logA_slope_logFloor": [
+          -3.160513387105311,
+          -0.780050408246874,
+          -3.8981588415587645
+        ],
+        "mean_negative_log_likelihood": -5.770913394098652
+      }
+    }
+  },
+  "2xBW_TEST_20261103_182727": {
+    "delay_s": 6.100022478514333,
+    "duration_s": 54784.938527952916,
+    "DAC_RF_over_ADC_RF": 0.7857132690960029,
+    "models": {
+      "shared_reference_sum": {
+        "parameters_logA_slope_logFloor": [
+          -3.391903993264441,
+          -0.9871365841769834,
+          -3.904810903667698
+        ],
+        "mean_negative_log_likelihood": -6.0214499299950885
+      },
+      "equal_RF_difference": {
+        "parameters_logA_slope_logFloor": [
+          -5.77499094210188,
+          -2.2972381580744567,
+          -2.9098374666600697
+        ],
+        "mean_negative_log_likelihood": -5.638829356249633
+      },
+      "no_comb": {
+        "parameters_logA_slope_logFloor": [
+          -3.127279273077473,
+          -0.7174319607486862,
+          -4.046190662166982
+        ],
+        "mean_negative_log_likelihood": -5.76669431434191
+      }
+    }
+  }
+}

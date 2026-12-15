@@ -1,0 +1,29 @@
+{
+  "sources": [
+    {
+      "dataset": "ADS250_DAC125_20261124_101804",
+      "selected_duration_s": 12604.896863847347,
+      "delays_s": {
+        "2": 6.100024522732368,
+        "3": 6.100024029681289
+      }
+    },
+    {
+      "dataset": "ADC250DAC125_20261112_111118",
+      "selected_duration_s": 12604.896863847347,
+      "delays_s": {
+        "2": 6.100024635799345,
+        "3": 6.10002405104957
+      }
+    }
+  ],
+  "periodogram_window": "hann",
+  "spectral_segments": 1,
+  "frequency_binning": false,
+  "welch_averaging_in_reported_spectra": false,
+  "delay_fit_band_Hz": [
+    0.1,
+    5
+  ],
+  "empirical_transfer_correction": false
+}
