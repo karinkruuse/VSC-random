@@ -6,10 +6,22 @@ import unittest
 
 import numpy as np
 
-from analyze_delay_only_baseline import PureDelayFit
+from analyze_delay_only_baseline import PureDelayFit,reference_corrected_null
 
 
 class DelayRangingTests(unittest.TestCase):
+    def test_pilot_and_sysref_use_their_own_frequency_ratios(self):
+        rng=np.random.default_rng(1512);dphi=rng.normal(size=1000)
+        e,de,q,dq=rng.normal(0,1e-8,size=(4,1000));fc=27e6
+        carrier=dphi+fc*(e-de)-fc*q;delayed_raw=dphi-fc*dq
+        for fref in (11999130.25,10e6):
+            ref=fref*(e-q);dref=fref*(de-dq)
+            null=reference_corrected_null(carrier,delayed_raw,ref,dref,fc,fc,fref)
+            np.testing.assert_allclose(null,0,atol=2e-14)
+            noise,dnoise=rng.normal(0,1e-5,size=(2,1000))
+            noisy=reference_corrected_null(carrier,delayed_raw,ref+noise,dref+dnoise,fc,fc,fref)
+            np.testing.assert_allclose(noisy,-fc/fref*(noise-dnoise),atol=2e-14)
+
     def create_run(self,folder,second_delay=7.013,mask_glitch=False):
         time=np.arange(0.,600.,.05);first_delay=7.013
         delay=np.where(time<300.,first_delay,second_delay)

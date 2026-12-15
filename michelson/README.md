@@ -1,5 +1,26 @@
 # Clock-transfer and carrier analysis
 
+For `Baseline1/2/3` exports with delayed carrier on all A inputs and B inputs
+PT / undelayed carrier / SYSREF respectively, run:
+
+```powershell
+python -X utf8 michelson/analyze_delay_only_baseline.py --sysref-baseline 20261215_2007
+```
+
+Shared A traces synchronize the PM starts, preserving the programmed 7 s
+delay. One clean archive retains all six channels. `pt_vs_sysref_phase_asd.png`
+(also the usual `delay_only_nulls_phase_asd.png`) compares the uncorrected
+`C-D(R)`, the PT-corrected null, the SYSREF-corrected null, and the old baseline.
+Each correction uses `C-D(R)-(fC/fref)*ref+(fR/fref)*D(ref)`, with measured
+full-record frequency ratios: approximately 2.25016 for the 11.99913 MHz PT
+and 2.7 for the 10 MHz SYSREF at 27 MHz carrier. Both references are assumed
+to witness board-clock phase relative to the PM clock. Signals are globally
+detrended before combinations; all three current spectra use identical
+valid samples, delayed masks and growing Welch windows. No signs, gains or
+delay are optimized. `comparison_timeseries.png` shows the carrier pair,
+PT, SYSREF and both corrected residuals in phase/frequency. Results are saved
+under `plots/cancellation_search/<prefix>_sysref_baseline/`.
+
 To range the physical delay and compare two saved clean runs:
 
 ```powershell
