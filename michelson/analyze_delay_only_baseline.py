@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 import numpy as np
 from scipy.interpolate import CubicSpline
 from scipy.optimize import minimize_scalar
@@ -26,6 +27,7 @@ sys.path.insert(0,str(BASE.parent/'DL Baseline'))
 from sync_two_mokus import estimate_shift,resampled_chunks
 from phase_counter_unwrap import CounterUnwrapper
 from clock_run_utils import STYLE,whole_record_detrend,windowed_psd,reduce_trace
+from log_spectral_density import lpsd_psd
 
 QUANTITIES={'Phase (cyc)':'phase','Frequency (Hz)':'frequency',
     'Set Frequency (Hz)':'set_frequency_Hz','I (V)':'I_V','Q (V)':'Q_V'}
@@ -120,6 +122,112 @@ def delay_only_baseline_stages(raw,delayed,fc,fr,fs,fp):
 def reference_corrected_null(carrier,delayed_raw,reference,delayed_reference,fc,fr,fref):
     """Use a board-derived reference in cycles, with its own RF frequency."""
     return carrier-delayed_raw-(fc/fref)*reference+(fr/fref)*delayed_reference
+
+
+def measured_frequency_null(carrier,delayed_raw,reference_phase,reference_frequency,
+                            carrier_frequency,raw_frequency,time,delay):
+    """Use measured RF frequencies at current and delayed times, without fitting.
+
+    Reference phase is already globally detrended. Convert it to a timing
+    witness with the instantaneous reference frequency, then delay that
+    witness and the raw RF frequency together.
+    """
+    if np.any(~np.isfinite(reference_frequency)) or np.any(np.asarray(reference_frequency)<=0):
+        raise ValueError('Reference frequency must be finite and positive')
+    q=reference_phase/reference_frequency
+    delayed_q=CubicSpline(time,q,extrapolate=False)(time-delay)
+    delayed_frequency=CubicSpline(time,raw_frequency,extrapolate=False)(time-delay)
+    return carrier-delayed_raw-carrier_frequency*q+delayed_frequency*delayed_q
+
+
+def compare_frequency_timestreams(source,baseline_path,window_seconds=None):
+    """Compare instantaneous and mean RF weighting on the same saved data."""
+    signature=[source.stat().st_size,source.stat().st_mtime_ns]
+    with np.load(source,allow_pickle=False) as archive:
+        meta=json.loads(str(archive['metadata_json']));t=archive['time_s'];dt=meta['dt_s'];fs=1/dt;tau=meta['delay_s']
+        crole='C1_duplicate_PD' if 'affine_C1_duplicate_PD_phase' in archive.files else 'C1'
+        references=['P1']+(['SYSREF'] if 'affine_SYSREF_phase' in archive.files else [])
+        phase={};frequency={};masks={};trends={};frequency_stats={}
+        for role in [crole,'PD1']+references:
+            key=f'affine_{role}_phase_valid';good=archive[key]>.5 if key in archive.files else np.ones(len(t),dtype=bool)
+            masks[role]=good;phase[role],trends[role]=whole_record_detrend(t,archive[f'affine_{role}_phase'],valid=good)
+            frequency[role]=archive[f'affine_{role}_frequency']
+            frequency_stats[role]=dict(mean_Hz=float(np.mean(frequency[role])),
+                minimum_Hz=float(np.min(frequency[role])),maximum_Hz=float(np.max(frequency[role])))
+        valid=t>=t[0]+tau
+        for good in masks.values():valid&=good
+        for role in ['PD1']+references:valid&=np.interp(t-tau,t,masks[role].astype(float),left=0,right=0)>.999
+        raw=CubicSpline(t,phase['PD1'],extrapolate=False)(t-tau)
+        edges=np.diff(np.r_[False,valid,False].astype(np.int8))
+        longest=int((np.flatnonzero(edges==-1)-np.flatnonzero(edges==1)).max(initial=0))
+        nseg=max(8,2*(longest//4)) if window_seconds is None else min(longest,int(round(window_seconds*fs)))
+        values={};spectra={};metrics={};settings=None
+        for role in references:
+            mean_ref=frequency_stats[role]['mean_Hz'];q=phase[role]/frequency[role]
+            dq=CubicSpline(t,q,extrapolate=False)(t-tau)
+            delayed_ref=CubicSpline(t,phase[role],extrapolate=False)(t-tau)
+            values[role]={
+                'mean':reference_corrected_null(phase[crole],raw,phase[role],delayed_ref,
+                    frequency_stats[crole]['mean_Hz'],frequency_stats['PD1']['mean_Hz'],mean_ref),
+                'timestream':measured_frequency_null(phase[crole],raw,phase[role],frequency[role],
+                    frequency[crole],frequency['PD1'],t,tau)}
+            # Also check the DL script's common delayed-input-frequency weight.
+            delayed_fr=CubicSpline(t,frequency['PD1'],extrapolate=False)(t-tau)
+            values[role]['DL_style']=phase[crole]-raw-delayed_fr*(q-dq)
+            values[role]['timestream_minus_mean']=values[role]['timestream']-values[role]['mean']
+            spectra[role]={};metrics[role]={}
+            for mode,value in values[role].items():
+                f,p,s=windowed_psd(value,fs,nseg,valid=valid,detrend='linear')
+                if settings is not None and settings!=s:raise ValueError('Weighting comparisons use different spectral windows')
+                settings=s;spectra[role][mode]=p
+                metrics[role][mode]={}
+                for lo,hi in [(.02,1.),(1.,10.),(10.,70.)]:
+                    b=(f>=lo)&(f<=hi)
+                    metrics[role][mode][f'{lo:g}_{hi:g}_Hz_RMS_cycles']=float(np.sqrt(np.trapezoid(p[b],f[b])))
+        baseline=np.loadtxt(baseline_path,delimiter=',',skiprows=1)
+        bf,ba=log_average_power(baseline[:,0],baseline[:,1]**2)
+        lines={}
+        for role in references:
+            for mode,p in spectra[role].items():
+                ff,aa=log_average_power(f,p)
+                lines[role+'/'+mode]=dict(frequency_Hz=ff.tolist(),ASD=aa.tolist())
+        lines['old_baseline']=dict(frequency_Hz=bf.tolist(),ASD=ba.tolist())
+        report=dict(source=str(source.resolve()),source_signature=signature,delay_s=tau,
+            frequency_weighting='Actual full-RF measured frequency timestreams, without detrending or smoothing the frequency coefficients.',
+            formula='N=C-D(R)-fC(t)*q(t)+D(fR)(t)*D(q)(t), q(t)=globally_detrended_phase_X(t)/fX(t)',
+            DL_style_formula='N=C-D(R)-D(fR)*(q-D(q)); same measured reference-frequency normalization.',
+            phase_processing='One global linear detrend per phase input before reference normalization and delays.',
+            interpolation='Cubic, without extrapolation; delay and synchronization unchanged.',
+            whole_record_detrending=trends,measured_frequency_stats=frequency_stats,
+            spectral_windows=dict(settings,nperseg=nseg,frequency_resolution_Hz=float(f[1])),metrics=metrics,
+            baseline=str(baseline_path.resolve()),baseline_rescaled=False,
+            reference_roles=references,units='phase cycles/sqrt(Hz)')
+        duration=(t[-1]-t[0])/60
+        with plt.rc_context(STYLE):
+            fig,ax=plt.subplots(figsize=(10,6.5),constrained_layout=True)
+            for role,label,color in [('P1','PT corrected','#2d13b4'),('SYSREF','SYSREF corrected','#295f24')]:
+                if role not in references:continue
+                line=lines[role+'/timestream'];ax.loglog(line['frequency_Hz'],line['ASD'],label=label+' (frequency timestreams)',color=color,lw=1.,alpha=.6)
+            ax.loglog(bf,ba,label='Old baseline',color='#d71b2f',lw=1.,alpha=.8)
+            ax.set(xlabel='Frequency [Hz]',ylabel='Phase ASD [cycles/√Hz]',xlim=(min(f[1],bf[0]),f[-1]),
+                title=f'{duration:.2f} min, {tau:g} s delay');ax.grid(which='major',alpha=.3,ls='--');ax.legend(fancybox=False)
+            destination=source.parent/'pt_vs_sysref_frequency_timestreams_phase_asd.png'
+            fig.savefig(destination,dpi=220,metadata={'Description':json.dumps(dict(report=report,lines=lines))})
+            plt.close(fig);print(destination.resolve(),flush=True)
+            fig,axes=plt.subplots(1,len(references),figsize=(7*len(references),5.5),squeeze=False,sharey=True,constrained_layout=True)
+            for ax,role in zip(axes.flat,references):
+                for mode,label,color,style in [('mean','Mean frequencies','black','--'),
+                    ('timestream','Frequency timestreams','#2d13b4','-'),('DL_style','DL-style delayed frequency','#295f24',':')]:
+                    line=lines[role+'/'+mode];ax.loglog(line['frequency_Hz'],line['ASD'],label=label,color=color,ls=style,lw=1.)
+                ax.set(xlabel='Frequency [Hz]',xlim=(f[1],f[-1]));ax.grid(which='major',alpha=.3,ls='--')
+                ax.legend(title='PT' if role=='P1' else 'SYSREF',fancybox=False,fontsize=9)
+            axes[0,0].set_ylabel('Phase ASD [cycles/√Hz]');fig.suptitle(f'{duration:.2f} min, {tau:g} s delay')
+            destination=source.parent/'mean_vs_frequency_timestreams_phase_asd.png'
+            fig.savefig(destination,dpi=220,metadata={'Description':json.dumps(dict(report=report,lines=lines))})
+            plt.close(fig);print(destination.resolve(),flush=True)
+    if signature!=[source.stat().st_size,source.stat().st_mtime_ns]:raise ValueError('Clean archive changed during comparison')
+    print('Frequency-timestream comparison:',json.dumps(metrics,indent=2),flush=True)
+    return report
 
 
 def baseline_interruption(records,headers,delay):
@@ -258,12 +366,17 @@ def synchronize(root,prefix,output,delay,two_pm=False,sysref=False):
 
 
 def prepare_comparison(path,output,delay):
-    """Retain simultaneous three-channel data; never align away physical delay."""
+    """Retain simultaneous baseline inputs; never align away physical delay."""
     path=Path(path).resolve();data=np.load(path,mmap_mode='r',allow_pickle=False)
     header=path.with_suffix('.txt').read_text(encoding='utf-8-sig')
-    if not re.search(r'#\s*%\s*raw\s*,\s*delayed carrier\s*,\s*PT',header,re.I):
-        raise ValueError('Comparison header must identify inputs 1, 2, 3 as raw, delayed carrier, PT')
-    roles={'PD1':('comparison','1'),'C1':('comparison','2'),'P1':('comparison','3')}
+    has_sysref=bool(re.search(r'#\s*%\s*(?:delayed\s+)?carrier\s*,\s*undelayed(?:\s+carrier)?\s*,\s*PT\s*,\s*sysref',header,re.I))
+    if has_sysref:
+        roles={'C1':('comparison','1'),'PD1':('comparison','2'),'P1':('comparison','3'),'SYSREF':('comparison','4')}
+        routing='Input 1 delayed carrier, input 2 undelayed carrier, input 3 PT, input 4 SYSREF, as recorded in header.'
+    elif re.search(r'#\s*%\s*raw\s*,\s*delayed carrier\s*,\s*PT',header,re.I):
+        roles={'PD1':('comparison','1'),'C1':('comparison','2'),'P1':('comparison','3')}
+        routing='Input 1 raw carrier, input 2 delayed carrier, input 3 board-reference pilot, as recorded in header.'
+    else:raise ValueError('Comparison header must identify raw, delayed carrier, PT; or carrier, undelayed, PT, SYSREF')
     required=['Time (s)']+[f'Input {ch} {q}' for _,ch in roles.values() for q in QUANTITIES]
     if data.dtype.names is None or any(k not in data.dtype.names for k in required):raise ValueError('Comparison export is missing input columns')
     native_time=data['Time (s)'];dt=float((native_time[-1]-native_time[0])/(len(data)-1))
@@ -289,8 +402,8 @@ def prepare_comparison(path,output,delay):
         retained_end_CET=(start+timedelta(seconds=float(time[-1]))).isoformat(),
         source_records=dict(comparison=dict(path=str(path),header=header,acquired=acquired,size=path.stat().st_size,
             mtime_ns=path.stat().st_mtime_ns,original_samples=len(data),dt_s=dt)),
-        synchronization='All three channels simultaneous in one phasemeter export. No synchronization shift fitted or applied.',
-        routing='Input 1 raw carrier, input 2 delayed carrier, input 3 board-reference pilot, as recorded in header.',
+        synchronization=f'All {len(roles)} channels simultaneous in one phasemeter export. No synchronization shift fitted or applied.',
+        routing=routing,
         cleaning=dict(edge_margin_s=2.,status=status),phase_processing='Frequency-checked phase counters retained, including original ramps.')
     destination=output/'synchronized_clean.npz';partial=output/'synchronized_clean.partial';hashes={}
     if partial.exists():raise FileExistsError(partial)
@@ -310,6 +423,156 @@ def prepare_comparison(path,output,delay):
     return destination
 
 
+def relative_amplitude_percent(time,amplitude,valid=None):
+    """Display percent change from the median valid amplitude in the first 10 s."""
+    reference_samples=(time<time[0]+10.)&np.isfinite(amplitude)&(amplitude>0)
+    if valid is not None:reference_samples&=valid
+    if not np.any(reference_samples):raise ValueError('No valid starting amplitude in the first 10 seconds')
+    reference=float(np.median(amplitude[reference_samples]))
+    return 100*(amplitude/reference-1),reference
+
+
+def add_clock_time_axis(ax,meta,unit_seconds):
+    """Map elapsed coordinates to local wall-clock timestamps on a top axis."""
+    timezone=ZoneInfo('Europe/Berlin')
+    origin=datetime.fromisoformat(meta['retained_start_CET']).astimezone(timezone)
+    origin_day=mdates.date2num(origin)
+    scale=unit_seconds/86400.
+    top=ax.secondary_xaxis('top',functions=(
+        lambda value:origin_day+np.asarray(value)*scale,
+        lambda value:(np.asarray(value)-origin_day)/scale))
+    top.xaxis.set_major_locator(mdates.AutoDateLocator(minticks=3,maxticks=8,interval_multiples=True,tz=timezone))
+    top.xaxis.set_major_formatter(mdates.DateFormatter('%H:%M:%S',tz=timezone))
+    # Leave room for the y-axis scientific-notation multiplier above the axes.
+    top.tick_params(axis='x',pad=16)
+    return top
+
+
+def plot_shared_carrier_timeseries(source):
+    """Overlay the synchronized A-input carriers from the baseline PM instances."""
+    with np.load(source,allow_pickle=False) as archive:
+        meta=json.loads(str(archive['metadata_json']));t=archive['time_s'];dt=meta['dt_s']
+        roles=sorted((role for role,(_,ch) in meta['roles'].items() if ch=='A'),
+            key=lambda role:meta['roles'][role][0])
+        if len(roles)<2:return
+        duration=(t[-1]-t[0])/3600;trends={};amplitude_references={}
+        with plt.rc_context(STYLE):
+            fig,axes=plt.subplots(3,1,figsize=(14,10),sharex=True,constrained_layout=True)
+            for role,color,style in zip(roles,('#d71b2f','#295f24','#821770'),('-','--',':')):
+                record,ch=meta['roles'][role];label=f'{record} input {ch}'
+                key=f'affine_{role}_phase_valid'
+                good=archive[key]>.5 if key in archive.files else np.ones(len(t),dtype=bool)
+                trends[role]={}
+                for ax,quantity in zip(axes,('phase','frequency','amplitude')):
+                    if quantity=='amplitude':
+                        value=np.hypot(archive[f'affine_{role}_I_V'],archive[f'affine_{role}_Q_V'])
+                        value,amplitude_references[role]=relative_amplitude_percent(t,value,valid=good)
+                    else:
+                        value,trends[role][quantity]=whole_record_detrend(t,archive[f'affine_{role}_{quantity}'],valid=good)
+                    value[~good]=np.nan
+                    x,mean,low,high=reduce_trace(value,dt,0,len(value)*dt,bins=5000)
+                    ax.fill_between(x/3600,low,high,color=color,alpha=.07,lw=0)
+                    ax.plot(x/3600,mean,label=label,color=color,ls=style,lw=1.,alpha=.85)
+            for ax,label in zip(axes,('Detrended phase [cycles]','Detrended frequency [Hz]','Amplitude change [%]')):
+                ax.set(ylabel=label,xlim=(0,duration));ax.grid(alpha=.25);ax.legend(fancybox=False)
+            axes[-1].set_xlabel('Elapsed time [h]')
+            add_clock_time_axis(axes[0],meta,3600.)
+            fig.suptitle(f'{duration:.2f} h, {meta["delay_s"]:g} s delay')
+            destination=source.parent/'shared_carriers_timeseries.png'
+            fig.savefig(destination,dpi=200,metadata={'Description':json.dumps(dict(
+                source=str(source.resolve()),source_signature=[source.stat().st_size,source.stat().st_mtime_ns],
+                roles={role:meta['roles'][role] for role in roles},whole_record_detrending=trends,
+                amplitude='100*(A/A0-1), A=sqrt(I_V**2 + Q_V**2); A0=median valid amplitude in first 10 s; no amplitude detrending.',
+                amplitude_reference_V=amplitude_references,
+                display='Bin means with shaded min/max envelopes; invalid samples masked.',
+                upper_time_axis=dict(format='HH:MM:SS',timezone='Europe/Berlin',origin=meta['retained_start_CET']),
+                synchronization=meta['synchronization']))})
+            plt.close(fig);print(destination.resolve(),flush=True)
+    return destination
+
+
+def plot_shared_carrier_baselines(source,baseline_path,window_seconds=None):
+    """Compare each shared-A carrier using the same delayed raw and PT terms."""
+    signature=[source.stat().st_size,source.stat().st_mtime_ns]
+    with np.load(source,allow_pickle=False) as archive:
+        meta=json.loads(str(archive['metadata_json']));t=archive['time_s'];dt=meta['dt_s'];fs=1/dt;delay=meta['delay_s']
+        roles=sorted((r for r,(_,ch) in meta['roles'].items() if ch=='A'),key=lambda r:meta['roles'][r][0])
+        if len(roles)<2:raise ValueError('Need at least two shared-A carrier readouts')
+        masks={r:archive[f'affine_{r}_phase_valid']>.5 if f'affine_{r}_phase_valid' in archive.files
+            else np.ones(len(t),dtype=bool) for r in roles+['PD1','P1']}
+        valid=t>=t[0]+delay
+        for good in masks.values():valid&=good
+        for r in ('PD1','P1'):
+            valid&=np.interp(t-delay,t,masks[r].astype(float),left=0,right=0)>.999
+        edges=np.diff(np.r_[False,valid,False].astype(np.int8))
+        longest=int((np.flatnonzero(edges==-1)-np.flatnonzero(edges==1)).max(initial=0))
+        nseg=max(8,2*(longest//4)) if window_seconds is None else min(longest,int(round(window_seconds*fs)))
+        if nseg<8 or longest<8:raise ValueError('Insufficient continuous valid data')
+        trends={};delayed={}
+        for r in ('PD1','P1'):
+            value,trends[r]=whole_record_detrend(t,archive[f'affine_{r}_phase'],valid=masks[r])
+            delayed[r]=CubicSpline(t,value,extrapolate=False)(t-delay)
+            if r=='P1':pilot=value
+        fr=float(np.mean(archive['affine_PD1_frequency']));fp=float(np.mean(archive['affine_P1_frequency']))
+        lines={};results={};first_carrier=None;first_variance=None
+        for role in roles:
+            carrier,trends[role]=whole_record_detrend(t,archive[f'affine_{role}_phase'],valid=masks[role])
+            fc=float(np.mean(archive[f'affine_{role}_frequency']))
+            null=reference_corrected_null(carrier,delayed['PD1'],pilot,delayed['P1'],fc,fr,fp)
+            f,p,settings=windowed_psd(null,fs,nseg,valid=valid,detrend='linear')
+            if not np.all(np.isfinite(p)):raise ValueError('Non-finite null spectrum')
+            selected=(f>=.02)&(f<=1.)
+            display_f,asd=log_average_power(f,p)
+            record,ch=meta['roles'][role]
+            lines[role]=dict(label=f'{record} input {ch} (PT corrected)',frequency_Hz=display_f.tolist(),ASD=asd.tolist())
+            cf,cp,cs=windowed_psd(carrier,fs,nseg,valid=valid,detrend='linear')
+            np.testing.assert_array_equal(cf,f)
+            if cs!=settings:raise ValueError('Inconsistent spectral windows')
+            variance=float(np.trapezoid(cp[selected],f[selected]))
+            result=dict(carrier_frequency_Hz=fc,pilot_gain=fc/fp,
+                null_RMS_cycles_0p02_1_Hz=float(np.sqrt(np.trapezoid(p[selected],f[selected]))),
+                carrier_RMS_cycles_0p02_1_Hz=float(np.sqrt(variance)))
+            if first_carrier is None:
+                first_carrier=carrier;first_variance=variance
+            else:
+                df,dp,ds=windowed_psd(carrier-first_carrier,fs,nseg,valid=valid,detrend='linear')
+                np.testing.assert_array_equal(df,f)
+                if ds!=settings:raise ValueError('Inconsistent difference windows')
+                difference_variance=float(np.trapezoid(dp[selected],f[selected]))
+                result.update(difference_from_first_RMS_cycles_0p02_1_Hz=float(np.sqrt(difference_variance)),
+                    correlation_with_first_0p02_1_Hz=float((variance+first_variance-difference_variance)/(2*np.sqrt(variance*first_variance))))
+            results[record]=result
+            print(record,json.dumps(result),flush=True)
+        settings.update(nperseg=nseg,noverlap=nseg//2,frequency_resolution_Hz=float(f[1]),
+            valid_samples=int(valid.sum()),longest_valid_seconds=longest/fs)
+        baseline=np.loadtxt(baseline_path,delimiter=',',skiprows=1)
+        baseline=baseline[np.all(np.isfinite(baseline),axis=1)&(baseline[:,0]>0)&(baseline[:,1]>0)]
+        bf,ba=log_average_power(baseline[:,0],baseline[:,1]**2)
+        lines['old_baseline']=dict(label='Old baseline',frequency_Hz=bf.tolist(),ASD=ba.tolist())
+        report=dict(source=str(source.resolve()),source_signature=signature,roles=meta['roles'],delay_s=delay,
+            combination='C_i(t)-R(t-tau)-(fCi/fP)*P(t)+(fR/fP)*P(t-tau)',
+            reference_roles=dict(raw='PD1',pilot='P1'),raw_pilot_gain=fr/fp,
+            SYSREF_used=False,whole_record_detrending=trends,spectral_windows=settings,results=results,
+            synchronization=meta['synchronization'],baseline=str(baseline_path.resolve()),baseline_frequency_rescaling=False,
+            baseline_note='Old baseline in its stored cycles/sqrt(Hz); likely an 11 MHz run, versus current 27 MHz carriers.')
+        duration=(t[-1]-t[0])/3600
+        with plt.rc_context(STYLE):
+            fig,ax=plt.subplots(figsize=(10,6.5),constrained_layout=True)
+            for role,color in zip(roles,('black','#2d13b4','#821770')):
+                line=lines[role]
+                ax.loglog(line['frequency_Hz'],line['ASD'],label=line['label'],color=color,lw=1.,alpha=.6)
+            ax.loglog(bf,ba,label='Old baseline',color='#d71b2f',lw=1.,alpha=.8)
+            ax.set(xlabel='Frequency [Hz]',ylabel='Phase ASD [cycles/√Hz]',
+                xlim=(min(f[1],bf[0]),min(30.,f[-1],bf[-1])),title=f'{duration:.2f} h, {delay:g} s delay')
+            ax.grid(True,which='major',color='#e0e0e0',lw=.6,ls='--');ax.legend(fancybox=False)
+            destination=source.parent/'three_carriers_PT_corrected_baseline_phase_asd.png'
+            fig.savefig(destination,dpi=220,metadata={'Description':json.dumps(dict(report=report,lines=lines))})
+            plt.close(fig)
+    if signature!=[source.stat().st_size,source.stat().st_mtime_ns]:raise ValueError('Archive changed during analysis')
+    print(destination.resolve(),flush=True)
+    return destination
+
+
 def plot_comparison_timeseries(source):
     with np.load(source,allow_pickle=False) as archive:
         t=archive['time_s'];meta=json.loads(str(archive['metadata_json']));dt=meta['dt_s'];delay=meta['delay_s']
@@ -318,6 +581,11 @@ def plot_comparison_timeseries(source):
         fref=float(np.mean(archive['affine_SYSREF_frequency'])) if has_sysref else None
         series={'amplitude':{role:np.hypot(archive[f'affine_{role}_I_V'],archive[f'affine_{role}_Q_V'])
             for role in ('C1','PD1','P1')+(('SYSREF',) if has_sysref else ())}};trends={}
+        amplitude_references={}
+        for role,value in series['amplitude'].items():
+            key=f'affine_{role}_phase_valid'
+            good=archive[key]>.5 if key in archive.files else np.ones(len(t),dtype=bool)
+            series['amplitude'][role],amplitude_references[role]=relative_amplitude_percent(t,value,valid=good)
         for quantity in ('phase','frequency'):
             data={};trends[quantity]={}
             for role in ('C1','PD1','P1')+(('SYSREF',) if has_sysref else ()):
@@ -343,40 +611,54 @@ def plot_comparison_timeseries(source):
     colors=dict(PD1='black',C1='#295f24',P1='#821770',SYSREF='#d71b2f',uncorrected='black',corrected='#2d13b4',SYSREF_corrected='#295f24')
     groups=(('PD1','C1'),('P1',),('SYSREF',),('uncorrected','corrected','SYSREF_corrected')) if has_sysref else (
         ('PD1','C1'),('P1',),('uncorrected','corrected'))
+    amplitude_roles=('PD1','C1','P1')+(('SYSREF',) if has_sysref else ())
     with plt.rc_context(STYLE):
         fig,axes=plt.subplots(len(groups),3,figsize=(20,3*len(groups)+1),sharex=True,constrained_layout=True)
         for row,group in enumerate(groups):
             for col,quantity in enumerate(('phase','frequency','amplitude')):
                 ax=axes[row,col]
-                if quantity=='amplitude' and row==len(groups)-1:
-                    # Phase nulls have no corresponding RF amplitude.
-                    ax.set_axis_off()
-                    continue
-                for role in group:
-                    a=start if row==len(groups)-1 else 0;value=series[quantity][role][a:]
+                plot_group=(amplitude_roles[row],) if quantity=='amplitude' else group
+                for role in plot_group:
+                    a=start if quantity!='amplitude' and row==len(groups)-1 else 0;value=series[quantity][role][a:]
                     x,mean,low,high=reduce_trace(value,dt,0,len(value)*dt,bins=2500)
                     ax.plot((x+t[a]-t[0])/60,mean,label=names[role],color=colors[role],lw=.8,alpha=.7 if role=='uncorrected' else 1.)
                 ax.set(ylabel={'phase':'Detrended phase [cycles]','frequency':'Detrended frequency [Hz]',
-                    'amplitude':'Amplitude [V]'}[quantity],xlim=(0,duration))
+                    'amplitude':'Amplitude change [%]'}[quantity],xlim=(0,duration))
                 ax.grid(alpha=.25);ax.legend(fontsize=9,fancybox=False)
         for col in range(3):
-            bottom=axes[-2,col] if col==2 else axes[-1,col]
+            bottom=axes[-1,col]
             bottom.set_xlabel('Elapsed time [min]');bottom.tick_params(labelbottom=True)
+            add_clock_time_axis(axes[0,col],meta,60.)
         fig.suptitle(f'{duration:.2f} min, {delay:g} s delay')
         destination=source.parent/'comparison_timeseries.png'
         fig.savefig(destination,dpi=220,metadata={'Description':json.dumps(dict(source=str(source.resolve()),
             source_signature=[source.stat().st_size,source.stat().st_mtime_ns],whole_record_detrending=trends,
-            amplitude='sqrt(I_V**2 + Q_V**2) from synchronized samples, without detrending; no amplitude defined for phase nulls.',
+            amplitude='100*(A/A0-1), A=sqrt(I_V**2 + Q_V**2); A0=median valid amplitude in first 10 s; no amplitude detrending.',
+            amplitude_reference_V=amplitude_references,
+            amplitude_panels=[names[role] for role in amplitude_roles],
             residual_display_detrending='One additional linear trend per derived residual over its valid interval, for display only. ASD unchanged.',
+            upper_time_axis=dict(format='HH:MM:SS',timezone='Europe/Berlin',origin=meta['retained_start_CET']),
             pilot_gains=dict(local=fc/fp,delayed=fr/fp),
             SYSREF_gains=dict(local=fc/fref,delayed=fr/fref) if has_sysref else None,synchronization=meta['synchronization']))})
         plt.close(fig);print(destination.resolve(),flush=True)
+    plot_shared_carrier_timeseries(source)
 
 
-def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_carriers=False):
+def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_carriers=False,corrected_only=False,add_lpsd=False,start_seconds=None,segment_minutes=None,exclude_intervals=None):
     signature=[source.stat().st_size,source.stat().st_mtime_ns];output=source.parent
     with np.load(source,allow_pickle=False) as archive:
         meta=json.loads(str(archive['metadata_json']));time=archive['time_s'];dt=meta['dt_s'];fs=1/dt;delay=meta['delay_s']
+        if start_seconds is not None and (not np.isfinite(start_seconds) or start_seconds<0 or start_seconds>=time[-1]-time[0]):
+            raise ValueError('Start offset must be finite, nonnegative, and within the clean recording')
+        selection=time>=time[0]+start_seconds if start_seconds is not None else np.ones(len(time),dtype=bool)
+        suffix='_trimmed' if start_seconds is not None else ''
+        excluded=[]
+        for a,b in exclude_intervals or ():
+            if not np.isfinite(a) or not np.isfinite(b) or a<0 or b<=a or a>=time[-1]-time[0]:
+                raise ValueError('Excluded intervals must have finite 0 <= start < end, and intersect the clean recording')
+            selection&=~((time>=time[0]+a)&(time<time[0]+b))
+            excluded.append([float(a),float(b)])
+        if excluded:suffix='_excluded_sections'
         has_sysref='affine_SYSREF_phase' in archive.files
         include_carriers=include_carriers or ('C1_duplicate_sync' in meta['roles'] and not has_sysref)
         has_usb='affine_S1_phase' in archive.files
@@ -386,6 +668,7 @@ def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_
         def phase(role):
             key=f'affine_{role}_phase_valid'
             masks[role]=archive[key]>.5 if key in archive.files else np.ones(len(time),dtype=bool)
+            masks[role]&=selection
             return whole_record_detrend(time,archive[f'affine_{role}_phase'],valid=masks[role])
         carrier,carrier_trend=phase(carrier_role)
         usb,usb_trend=phase('S1') if has_usb else (None,None)
@@ -455,10 +738,16 @@ def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_
         cleaning=meta.get('cleaning'),
         raw_carrier_pilot_gains=dict(local=fc/fp,delayed=fr/fp),
         phase_units='cycles',delay_s=delay,delay_applied_in_processing=True,
+        sample_rate_Hz=fs,nyquist_Hz=fs/2,uncorrected_plotted=not corrected_only,
+        plot_frequency_limits_Hz=[float(min(f[1],baseline_f[0])),float(f[-1])],
         delay_processing='Raw carrier and its PT term delayed; carrier-minus-USB, when present, is simultaneous.',
         shared_support_interval_s=[float(time[valid][0]),float(time[valid][-1])],
+        start_offset_from_clean_s=start_seconds,
+        excluded_intervals_from_clean_s=excluded,
+        selection_note='Selected exclusions applied to phase trend fits, spectra, and delayed histories; gaps never joined; clean archive unchanged.' if start_seconds is not None or excluded else None,
+        usable_duration_s=support/fs,elapsed_support_span_s=float(time[valid][-1]-time[valid][0]),
         whole_record_detrending=dict(carrier=carrier_trend,USB=usb_trend,pd_carrier=pd_carrier_trend,raw=raw_trend,pilot=pilot_trend),
-        window_detrending='Linear phase.',spectral_windows=settings,
+        window_detrending='Linear phase.',spectral_windows=settings,ASD_estimator='Welch',
         phase_RMS_cycles_0p02_1_Hz=float(np.sqrt(np.trapezoid(p[selected],f[selected]))),
         raw_carrier_PT_corrected_phase_RMS_cycles_0p02_1_Hz=float(np.sqrt(np.trapezoid(pd_power[selected],f[selected]))),
         baseline=str(baseline_path.resolve()),baseline_frequency_rescaling=False,
@@ -468,7 +757,7 @@ def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_
         display_averaging='Logarithmic averaging of PSD before square root, separately on each original frequency grid.')
     uncorrected_key='carrier_minus_USB' if has_usb else 'carrier_minus_delayed_raw'
     uncorrected_label='Carrier − USB' if has_usb else 'Carrier − delayed raw'
-    lines={uncorrected_key:dict(frequency_Hz=current_f.tolist(),ASD=current_asd.tolist())}
+    lines={} if corrected_only else {uncorrected_key:dict(frequency_Hz=current_f.tolist(),ASD=current_asd.tolist())}
     lines.update(dict(
         carrier_minus_delayed_raw_PT_corrected=dict(frequency_Hz=pd_display_f.tolist(),ASD=pd_asd.tolist()),
         old_baseline=dict(frequency_Hz=baseline_f.tolist(),ASD=baseline_asd.tolist())))
@@ -495,10 +784,10 @@ def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_
         lines['previous_PT_corrected']=reference['lines']['carrier_minus_delayed_raw_PT_corrected']
         report['reference_run']=dict(path=str(reference_run.resolve()),source_signature=reference['report']['source_signature'],
             note='Earlier PT-corrected carrier-minus-delayed-raw spectrum, using its own frequency grid/window duration; not a matched-window ratio.')
-    duration=(time[-1]-time[0])/60
+    duration=(support/fs if excluded else (time[valid][-1]-time[valid][0]) if start_seconds is not None else (time[-1]-time[0]))/60
     with plt.rc_context(STYLE):
         fig,ax=plt.subplots(figsize=(9,6),constrained_layout=True)
-        ax.loglog(current_f,current_asd,label=uncorrected_label,color='black',lw=1.)
+        if not corrected_only:ax.loglog(current_f,current_asd,label=uncorrected_label,color='black',lw=1.)
         ax.loglog(pd_display_f,pd_asd,label='Carrier − delayed raw (PT corrected)',color='#2d13b4',lw=1.,alpha=.6)
         if has_sysref:
             line=lines['carrier_minus_delayed_raw_SYSREF_corrected']
@@ -512,7 +801,7 @@ def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_
             previous=lines['previous_PT_corrected']
             ax.loglog(previous['frequency_Hz'],previous['ASD'],label='Earlier three-instance run (PT corrected)',color='#295f24',lw=1.,alpha=.65)
         ax.set(xlabel='Frequency [Hz]',ylabel='Phase ASD [cycles/√Hz]',
-            xlim=(min(f[1],baseline_f[0]),min(30.,f[-1],baseline[-1,0])),
+            xlim=(min(f[1],baseline_f[0]),f[-1]),
             title=f'{duration:.2f} min, {delay:g} s delay')
         ax.grid(True,which='major',color='#e0e0e0',lw=.6,ls='--');ax.legend(fancybox=False)
         # Keep the original phase-ASD filename current, too: users may have
@@ -521,12 +810,52 @@ def analyze(source,baseline_path,window_seconds=None,reference_run=None,include_
         descriptive_name=('pt_vs_sysref_phase_asd.png' if has_sysref else 'carrier_and_null_phase_asd.png' if carrier_spectra else
             'carrier_minus_usb_vs_baseline_phase_asd.png' if has_usb else 'comparison_carrier_vs_baseline_phase_asd.png')
         for filename in ('delay_only_nulls_phase_asd.png',descriptive_name):
-            destination=output/filename
+            destination=output/(Path(filename).stem+suffix+'.png')
             fig.savefig(destination,dpi=220,metadata=metadata)
             print(f'Carrier − USB / PT-corrected raw / old baseline: {destination.resolve()}',flush=True)
         plt.close(fig)
+    if add_lpsd:
+        inputs={}
+        if not corrected_only:inputs[uncorrected_key]=difference
+        inputs['carrier_minus_delayed_raw_PT_corrected']=pd_null
+        if has_sysref:inputs['carrier_minus_delayed_raw_SYSREF_corrected']=sysref_null
+        if include_carriers:inputs.update(raw_carrier=raw,delayed_carrier=pd_carrier)
+        print('Computing LPSD from the full-rate clean data...',flush=True)
+        lf,lp,ls=lpsd_psd(list(inputs.values()),fs,valid=valid,
+            maximum_segment_samples=nseg if window_seconds is not None else None)
+        llines={key:dict(frequency_Hz=lf.tolist(),ASD=np.sqrt(lp[i]).tolist()) for i,key in enumerate(inputs)}
+        llines['old_baseline']=lines['old_baseline']
+        if 'previous_PT_corrected' in lines:llines['previous_PT_corrected']=lines['previous_PT_corrected']
+        lreport=dict(report,ASD_estimator='LPSD',spectral_windows=ls,
+            plot_frequency_limits_Hz=[float(min(lf[0],baseline_f[0])),float(lf[-1])],
+            band_RMS_estimator='The reported RMS metrics retain the fixed-window Welch calculation for comparison.',
+            display_averaging='None on LPSD estimates. Old baseline and optional previous-run curves retain their stored ASD estimates.')
+        with plt.rc_context(STYLE):
+            fig,ax=plt.subplots(figsize=(9,6),constrained_layout=True)
+            styles=[(uncorrected_key,uncorrected_label,'black',1.),
+                ('carrier_minus_delayed_raw_PT_corrected','Carrier − delayed raw (PT corrected)','#2d13b4',.6),
+                ('carrier_minus_delayed_raw_SYSREF_corrected','Carrier − delayed raw (SYSREF corrected)','#295f24',.6),
+                ('old_baseline','Old baseline','#d71b2f',.8),('raw_carrier','Raw carrier','#821770',.75),
+                ('delayed_carrier','Delayed carrier','#295f24',.75),
+                ('previous_PT_corrected','Earlier three-instance run (stored ASD)','#295f24',.65)]
+            for key,label,color,alpha in styles:
+                if key not in llines:continue
+                line=llines[key];ax.loglog(line['frequency_Hz'],line['ASD'],label=label,color=color,alpha=alpha,lw=1.)
+            ax.set(xlabel='Frequency [Hz]',ylabel='Phase ASD [cycles/√Hz]',
+                xlim=lreport['plot_frequency_limits_Hz'],title=f'{duration:.2f} min, {delay:g} s delay')
+            ax.grid(True,which='major',color='#e0e0e0',lw=.6,ls='--');ax.legend(fancybox=False)
+            destination=output/f'delay_only_nulls_phase_asd_lpsd{suffix}.png'
+            fig.savefig(destination,dpi=220,metadata={'Description':json.dumps(dict(report=lreport,lines=llines))})
+            plt.close(fig);print(destination.resolve(),flush=True)
+        print(f'LPSD: {len(lf)} frequencies, {lf[0]:.6g}–{lf[-1]:.6g} Hz; '
+            f'{min(ls["accepted_windows"])}–{max(ls["accepted_windows"])} windows per frequency.',flush=True)
+    if segment_minutes is not None:
+        from plot_baseline_time_sections import plot_null_sections
+        segment_values={'PT':pd_null}
+        if has_sysref:segment_values['SYSREF']=sysref_null
+        plot_null_sections(source,time,segment_values,valid,meta,minutes=segment_minutes,report=report,suffix=suffix)
     if signature!=[source.stat().st_size,source.stat().st_mtime_ns]:raise ValueError('Archive changed during analysis')
-    print(f'Current recording: {(time[-1]-time[0])/3600:.3f} h; Welch window: {nseg/fs:.1f} s; '
+    print(f'Current analysed recording: {duration/60:.3f} h; Welch window: {nseg/fs:.1f} s; '
         f'lowest spectral bin: {f[1]:.6g} Hz; averaged windows: {settings["accepted_windows"]}',flush=True)
     print('Baseline comparison:',json.dumps(report,indent=2),flush=True)
 
@@ -603,14 +932,19 @@ def check_phase_frequency(source):
 
 class PureDelayFit:
     """One physical delay, fixed measured RF/PT ratios, no empirical gains."""
-    def __init__(self,source,window_seconds=300.,bounds=(6.5,7.5)):
+    def __init__(self,source,window_seconds=300.,bounds=None,reference_role='P1'):
         self.source=Path(source);self.signature=[self.source.stat().st_size,self.source.stat().st_mtime_ns]
         self.bounds=bounds;self.trends={};self.phase={};self.masks={};self.amplitude_medians={}
         with np.load(self.source,allow_pickle=False) as archive:
             self.meta=json.loads(str(archive['metadata_json']));self.time=archive['time_s'];self.fs=1/self.meta['dt_s']
+            if bounds is None:
+                nominal_delay=float(self.meta['delay_s']);half_width=min(.5,nominal_delay/2)
+                bounds=(nominal_delay-half_width,nominal_delay+half_width)
+            self.bounds=bounds
             c='C1_duplicate_PD' if 'affine_C1_duplicate_PD_phase' in archive.files else 'C1'
             means={}
-            for role,key in [('C',c),('R','PD1'),('P','P1')]:
+            self.reference_role=reference_role
+            for role,key in [('C',c),('R','PD1'),('P',reference_role)]:
                 mask=f'affine_{key}_phase_valid'
                 good=archive[mask]>.5 if mask in archive.files else np.ones(len(self.time),dtype=bool)
                 self.masks[role]=good
@@ -804,6 +1138,18 @@ def fit_and_compare_delays(run,other,window_seconds=None):
     return report
 
 
+def programmed_delay(output,requested=None):
+    """Keep a run's programmed delay when refreshing its downloaded exports."""
+    archive_path=Path(output)/'synchronized_clean.npz'
+    if requested is not None:delay=float(requested)
+    elif archive_path.is_file():
+        with np.load(archive_path,allow_pickle=False) as archive:
+            delay=float(json.loads(str(archive['metadata_json']))['delay_s'])
+    else:delay=1.
+    if not np.isfinite(delay) or delay<=0:raise ValueError('Programmed delay must be finite and positive')
+    return delay
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prefix')
@@ -812,17 +1158,27 @@ def main():
     parser.add_argument('--compare-run',type=Path,metavar='RUN_DIR',help='Saved comparison run for --fit-delay.')
     parser.add_argument('--two-pm',metavar='PREFIX',help='Two PM1 instances with shared A=carrier, PM1_1 B=PT, PM1_2 B=raw carrier.')
     parser.add_argument('--carriers',action='store_true',help='Include raw and delayed carrier ASDs; automatic for the two-PM layout.')
+    parser.add_argument('--shared-carrier-baselines',type=Path,metavar='RUN_DIR',help='Compare PT-corrected baseline from each shared-A carrier with the old baseline, using saved synchronized data.')
+    parser.add_argument('--frequency-timestreams',type=Path,metavar='RUN_DIR',help='Compare actual RF frequency-timestream corrections with mean-frequency and DL-style weights, using saved clean data.')
     parser.add_argument('--clean',type=Path,metavar='RUN_DIR',help='Plot an existing clean archive without requiring original exports.')
-    parser.add_argument('--comparison',type=Path,metavar='FILE.npy',help='Single-phasemeter inputs 1=raw, 2=delayed carrier, 3=PT.')
+    parser.add_argument('--comparison',type=Path,metavar='FILE.npy',help='Single-phasemeter baseline; read channel roles from the header (raw/delayed/PT or carrier/undelayed/PT/SYSREF).')
+    parser.add_argument('--corrected-only',action='store_true',help='Omit the uncorrected carrier combination from the baseline ASD plot.')
+    parser.add_argument('--lpsd',action='store_true',help='Also save delay_only_nulls_phase_asd_lpsd.png from full-rate time series; retain the Welch plot.')
+    parser.add_argument('--len',dest='segment_minutes',type=float,default=120.,metavar='MINUTES',help='Length of segment-wise LPSD plots in minutes (default 120); include a shorter final segment. Separate PT and SYSREF plots when available.')
+    parser.add_argument('--start-seconds',type=float,help='With --clean, exclude this initial duration before analysis; save separate _trimmed plots and retain the archive.')
+    parser.add_argument('--exclude-seconds',type=float,nargs=2,action='append',metavar=('START','END'),help='With --clean, exclude an interval in seconds from the clean start; repeat to exclude several. Save separate _excluded_sections plots.')
     parser.add_argument('--reference-run',type=Path,metavar='RUN_DIR',help='Overlay the saved PT-corrected raw-carrier spectrum from an earlier run.')
     parser.add_argument('--check-phase-frequency',type=Path,metavar='RUN_DIR',help='Audit an existing clean archive without changing the usual plot mode.')
     parser.add_argument('--root',type=Path,default=BASE.parent.parent/'QPR')
-    parser.add_argument('--delay',type=float,default=7.)
+    parser.add_argument('--delay',type=float,help='Programmed delay: reuse saved run setting, or 1 s for a new run. An explicit value overrides the saved setting when synchronizing.')
     parser.add_argument('--baseline',type=Path,default=BASE.parent/'measured noises/baseline.csv')
     parser.add_argument('--window-seconds',type=float,help='Welch window duration; default is half the available recording, with no 300 s cap.')
     args=parser.parse_args()
-    if sum(bool(v) for v in (args.prefix,args.two_pm,args.sysref_baseline,args.clean,args.comparison,args.check_phase_frequency,args.fit_delay))!=1:
-        parser.error('Choose one input mode: --prefix, --two-pm, --sysref-baseline, --clean, --comparison, --check-phase-frequency, or --fit-delay')
+    if not np.isfinite(args.segment_minutes) or args.segment_minutes<=0:parser.error('--len must be a finite positive number of minutes')
+    if args.start_seconds is not None and not args.clean:parser.error('--start-seconds requires --clean')
+    if args.exclude_seconds and not args.clean:parser.error('--exclude-seconds requires --clean')
+    if sum(bool(v) for v in (args.prefix,args.two_pm,args.sysref_baseline,args.clean,args.comparison,args.check_phase_frequency,args.fit_delay,args.shared_carrier_baselines,args.frequency_timestreams))!=1:
+        parser.error('Choose one input mode: --prefix, --two-pm, --sysref-baseline, --clean, --comparison, --check-phase-frequency, --fit-delay, --shared-carrier-baselines, or --frequency-timestreams')
     if args.window_seconds is not None and (not np.isfinite(args.window_seconds) or args.window_seconds<=0):
         parser.error('--window-seconds must be a finite positive duration')
     if args.fit_delay:
@@ -832,32 +1188,42 @@ def main():
     if args.check_phase_frequency:
         source=args.check_phase_frequency.resolve()/'synchronized_clean.npz'
         if not args.baseline.is_file():parser.error(f'Baseline CSV missing: {args.baseline}; specify --baseline PATH')
-        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers)
+        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers,corrected_only=args.corrected_only,add_lpsd=args.lpsd,segment_minutes=args.segment_minutes)
         check_phase_frequency(source);return
-    if args.delay<=0:parser.error('Delay must be positive')
+    if args.delay is not None and (not np.isfinite(args.delay) or args.delay<=0):parser.error('Delay must be finite and positive')
     if not args.baseline.is_file():parser.error(f'Baseline CSV missing: {args.baseline}; specify --baseline PATH')
+    if args.frequency_timestreams:
+        source=args.frequency_timestreams.resolve()
+        if source.is_dir():source=source/'synchronized_clean.npz'
+        if not source.is_file():parser.error(f'Clean archive missing: {source}')
+        compare_frequency_timestreams(source,args.baseline.resolve(),args.window_seconds);return
+    if args.shared_carrier_baselines:
+        source=args.shared_carrier_baselines.resolve()
+        if source.is_dir():source=source/'synchronized_clean.npz'
+        if not source.is_file():parser.error(f'Clean archive missing: {source}')
+        plot_shared_carrier_baselines(source,args.baseline.resolve(),args.window_seconds);return
     if args.sysref_baseline:
         output=BASE/'plots/cancellation_search'/f'{args.sysref_baseline}_sysref_baseline';output.mkdir(parents=True,exist_ok=True)
-        source=synchronize(args.root.resolve(),args.sysref_baseline,output,args.delay,sysref=True)
-        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers)
+        source=synchronize(args.root.resolve(),args.sysref_baseline,output,programmed_delay(output,args.delay),sysref=True)
+        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers,corrected_only=args.corrected_only,add_lpsd=args.lpsd,segment_minutes=args.segment_minutes)
         plot_comparison_timeseries(source);return
     if args.two_pm:
         output=BASE/'plots/cancellation_search'/f'{args.two_pm}_two_pm_baseline';output.mkdir(parents=True,exist_ok=True)
-        source=synchronize(args.root.resolve(),args.two_pm,output,args.delay,two_pm=True)
-        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,include_carriers=True)
+        source=synchronize(args.root.resolve(),args.two_pm,output,programmed_delay(output,args.delay),two_pm=True)
+        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,include_carriers=True,corrected_only=args.corrected_only,add_lpsd=args.lpsd,segment_minutes=args.segment_minutes)
         plot_comparison_timeseries(source);return
     if args.comparison:
         path=args.comparison.resolve()
         if not path.is_file():parser.error(f'Comparison export missing: {path}')
         output=BASE/'plots/cancellation_search'/f'{path.stem}_delay_only_baseline';output.mkdir(parents=True,exist_ok=True)
-        source=prepare_comparison(path,output,args.delay)
-        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers)
+        source=prepare_comparison(path,output,programmed_delay(output,args.delay))
+        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers,corrected_only=args.corrected_only,add_lpsd=args.lpsd,segment_minutes=args.segment_minutes)
         plot_comparison_timeseries(source);return
     if args.clean:
         source=args.clean.resolve()
         if source.is_dir():source=source/'synchronized_clean.npz'
         if not source.is_file():parser.error(f'Clean archive missing: {source}')
-        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers);return
+        analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers,corrected_only=args.corrected_only,add_lpsd=args.lpsd,start_seconds=args.start_seconds,segment_minutes=args.segment_minutes,exclude_intervals=args.exclude_seconds);return
     output=BASE/'plots/cancellation_search'/f'{args.prefix}_delay_only_baseline';output.mkdir(parents=True,exist_ok=True)
     native={m.group(1) for p in args.root.glob(f'PM1_*{args.prefix}*.npy')
         if '-temp-' not in p.name and p.stat().st_size>0 and (m:=re.match(r'(PM1_[123])_',p.name))}
@@ -868,8 +1234,8 @@ def main():
         verify_archive(source,meta['retained_array_sha256'],n)
         print(f'Original exports incomplete or removed; reusing verified clean data: {source}',flush=True)
     else:
-        source=synchronize(args.root.resolve(),args.prefix,output,args.delay)
-    analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers)
+        source=synchronize(args.root.resolve(),args.prefix,output,programmed_delay(output,args.delay))
+    analyze(source,args.baseline.resolve(),args.window_seconds,args.reference_run,args.carriers,corrected_only=args.corrected_only,add_lpsd=args.lpsd,segment_minutes=args.segment_minutes)
 
 
 if __name__=='__main__':main()
