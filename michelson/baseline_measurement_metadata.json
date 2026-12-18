@@ -1,0 +1,1737 @@
+[
+  {
+    "stem": "Baseline1_20261216_190540",
+    "acquired_utc": "2026-12-16T18:05:41.402521043200 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 011 155 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 40.998 458 860 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (on) - Sine wave, 27.000 000 000 000 MHz, 300 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T18:05:41.402521043200 UTC",
+      "# % carrier, Sysref. PT off, ref coming from Rb, 7s",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline1_20261216_190540.txt": {
+        "bytes": 860,
+        "sha256": "8b89d3093ab560ac8fe755d8716dc2f5854a13b0c7c184b192d9012ac81e866b"
+      },
+      "Baseline1_20261216_190540.npy": {
+        "bytes": 3599104,
+        "sha256": "d5c26db41e19730e35565da6a9b92b1059b1a6ed8bdaf73efc86c6e1e3625fd1"
+      },
+      "Baseline1_20261216_190540.li": {
+        "bytes": 2704848,
+        "sha256": "d3529ffff5b7b3441b0331eb27fc795053c508a59e7faf2bc7ae1efbb1778f8c"
+      }
+    },
+    "samples": 40894,
+    "first_s": 0.0,
+    "last_s": 274.4282775552,
+    "span_s": 274.4282775552,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.00000529,
+        "mean_IQ_magnitude_V": 0.14618698201328204
+      },
+      "B": {
+        "mean_frequency_Hz": 40998458.86230584,
+        "mean_IQ_magnitude_V": 0.07074234025341142
+      }
+    }
+  },
+  {
+    "stem": "Baseline2_20261216_190542",
+    "acquired_utc": "2026-12-16T18:05:42.964559043200 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 010 728 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 27.000 000 014 961 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T18:05:42.964559043200 UTC",
+      "# % carrier, undelayed optical",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline2_20261216_190542.txt": {
+        "bytes": 838,
+        "sha256": "485c69f8ea5b718d6a8c2cf0d8d0679a451dc7aa5b48b346f0713880b4377cfa"
+      },
+      "Baseline2_20261216_190542.npy": {
+        "bytes": 3577280,
+        "sha256": "6596b63534d61f8f4d70fb97138c71452bfb55a244e3047eab00aab444b62d00"
+      },
+      "Baseline2_20261216_190542.li": {
+        "bytes": 2688408,
+        "sha256": "59701879d561cf573499527f89929c372299d5649e070cb58820ad3eb5dbc66a"
+      }
+    },
+    "samples": 40646,
+    "first_s": 0.0,
+    "last_s": 272.763977728,
+    "span_s": 272.763977728,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.000012454,
+        "mean_IQ_magnitude_V": 0.14618696420182128
+      },
+      "B": {
+        "mean_frequency_Hz": 26999999.99999518,
+        "mean_IQ_magnitude_V": 0.1998660831167868
+      }
+    }
+  },
+  {
+    "stem": "Baseline3_20261216_190543",
+    "acquired_utc": "2026-12-16T18:05:44.153399532800 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 9.954 545 400 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T18:05:44.153399532800 UTC",
+      "# % carrier, LSB",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline3_20261216_190543.txt": {
+        "bytes": 825,
+        "sha256": "144f6418629e3a83429253a74c909f85afc9f051bf31e5061aefe96c2768c613"
+      },
+      "Baseline3_20261216_190543.npy": {
+        "bytes": 3560032,
+        "sha256": "0556c5524484337c611d058d5348d5be6f7101c12af2e24b238100b5b702e46c"
+      },
+      "Baseline3_20261216_190543.li": {
+        "bytes": 2675448,
+        "sha256": "030f216866e432d7e13987e77f5dc963ac642a354b682ff588204cc0bd16e846"
+      }
+    },
+    "samples": 40450,
+    "first_s": 0.0,
+    "last_s": 271.4486439936,
+    "span_s": 271.4486439936,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.000005063,
+        "mean_IQ_magnitude_V": 0.14618697479270135
+      },
+      "B": {
+        "mean_frequency_Hz": 9954545.45455529,
+        "mean_IQ_magnitude_V": 0.01903648963830814
+      }
+    }
+  },
+  {
+    "stem": "Baseline1_20261216_191459",
+    "acquired_utc": "2026-12-16T18:15:00.372381958400 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 408 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 40.998 458 860 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (on) - Sine wave, 27.000 000 000 000 MHz, 300 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T18:15:00.372381958400 UTC",
+      "# % carrier, Sysref. PT off, ref coming from Rb, 7s",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline1_20261216_191459.txt": {
+        "bytes": 860,
+        "sha256": "f9b42070f718f39d501b3332dd64d4139f9b98598cc1e7bb337895058968fdd6"
+      },
+      "Baseline1_20261216_191459.npy": {
+        "bytes": 17320152,
+        "sha256": "f512d9b05469fc38963e56875e198e56edcf6b450d3ba9212701e780f633d97f"
+      },
+      "Baseline1_20261216_191459.li": {
+        "bytes": 13012528,
+        "sha256": "07913e5aefef91e3c7c20e4bac38110c1178ef0b8f86256fe6ec4f6e67a76d6b"
+      }
+    },
+    "samples": 196815,
+    "first_s": 0.0,
+    "last_s": 1320.7963959296,
+    "span_s": 1320.7963959296,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.000007447,
+        "mean_IQ_magnitude_V": 0.1461577124244849
+      },
+      "B": {
+        "mean_frequency_Hz": 40998458.86230401,
+        "mean_IQ_magnitude_V": 0.0707312364828161
+      }
+    }
+  },
+  {
+    "stem": "Baseline2_20261216_191500",
+    "acquired_utc": "2026-12-16T18:15:01.417681705600 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 006 248 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 26.999 999 988 377 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T18:15:01.417681705600 UTC",
+      "# % carrier, undelayed optical",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline2_20261216_191500.txt": {
+        "bytes": 838,
+        "sha256": "2be43df8fe450ebd3204f549dc698d487063ade753b12a8acb553be9372f6bb3"
+      },
+      "Baseline2_20261216_191500.npy": {
+        "bytes": 17299736,
+        "sha256": "e8504504c00bad2e99b61cbf51db613c216343da40ddbaf92e90f09fe3611826"
+      },
+      "Baseline2_20261216_191500.li": {
+        "bytes": 12997160,
+        "sha256": "2e16ac3c81688fc7b9dde04a7f22fd54bbd6e46635f036266bb8edc27ea94c12"
+      }
+    },
+    "samples": 196583,
+    "first_s": 0.0,
+    "last_s": 1319.2394702848,
+    "span_s": 1319.2394702848,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.00000924,
+        "mean_IQ_magnitude_V": 0.14615771864243648
+      },
+      "B": {
+        "mean_frequency_Hz": 26999999.999994166,
+        "mean_IQ_magnitude_V": 0.17472007145048885
+      }
+    }
+  },
+  {
+    "stem": "Baseline3_20261216_191501",
+    "acquired_utc": "2026-12-16T18:15:02.519280672000 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 9.954 545 400 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T18:15:02.519280672000 UTC",
+      "# % carrier, LSB",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline3_20261216_191501.txt": {
+        "bytes": 825,
+        "sha256": "6373149f5485dd14847ed6c34a049daf1b781aeb86d1256971b8fa9df031bdd3"
+      },
+      "Baseline3_20261216_191501.npy": {
+        "bytes": 17277296,
+        "sha256": "b11038a4c9c4cd00ea3ad338350839a0e4a8016edf5a67f929e39d818058a0b2"
+      },
+      "Baseline3_20261216_191501.li": {
+        "bytes": 12980216,
+        "sha256": "cc4c5931bc3989fa4d8c57118a9642c30846ab736273fe9b3936a02cf2cb32c5"
+      }
+    },
+    "samples": 196328,
+    "first_s": 0.0,
+    "last_s": 1317.5281942528,
+    "span_s": 1317.5281942528,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.00000961,
+        "mean_IQ_magnitude_V": 0.1461577213394713
+      },
+      "B": {
+        "mean_frequency_Hz": 9954545.45455557,
+        "mean_IQ_magnitude_V": 0.019035370478341633
+      }
+    }
+  },
+  {
+    "stem": "Baseline_20261216_201217",
+    "acquired_utc": "2026-12-16T19:12:17.978514320000 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input 1 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 2 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 3 (on), AC, 300 MHz, 50 Ohm, 4 Vpp, set frequency 10.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 4 (off), DC, 300 MHz, 50 Ohm, 4 Vpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 1 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output 1 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 2 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 3 (on) - Sine wave, 27.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 4 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T19:12:17.978514320000 UTC",
+      "# % carrier, undelayed, SYSREF. PM is also the source",
+      "# % Time (s), Input 1 Set Frequency (Hz), Input 1 Frequency (Hz), Input 1 Phase (cyc), Input 1 I (V), Input 1 Q (V), Input 2 Set Frequency (Hz), Input 2 Frequency (Hz), Input 2 Phase (cyc), Input 2 I (V), Input 2 Q (V), Input 3 Set Frequency (Hz), Input 3 Frequency (Hz), Input 3 Phase (cyc), Input 3 I (V), Input 3 Q (V)"
+    ],
+    "files": {
+      "Baseline_20261216_201217.txt": {
+        "bytes": 1458,
+        "sha256": "4fad51945f61faa1eea1cd2e50d1553f5dd5facfd3267b846683efb74626d2ca"
+      },
+      "Baseline_20261216_201217.npy": {
+        "bytes": 6608080,
+        "sha256": "0504936b32ba29b4d7f0867289f892f9653632fbde9d49acc8340d87fbfb2448"
+      },
+      "Baseline_20261216_201217.li": {
+        "bytes": 5120152,
+        "sha256": "0b88499d3aa2e6548c3ed2ba424edbba51388c1324b02631c9940eb02b3999a7"
+      }
+    },
+    "samples": 51621,
+    "first_s": 0.0,
+    "last_s": 346.415955968,
+    "span_s": 346.415955968,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input 1 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 1 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 1 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 2 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 3 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "1": {
+        "mean_frequency_Hz": 27000000.000009876,
+        "mean_IQ_magnitude_V": 0.1460594693389112
+      },
+      "2": {
+        "mean_frequency_Hz": 26999999.99999926,
+        "mean_IQ_magnitude_V": 0.11634433234435303
+      },
+      "3": {
+        "mean_frequency_Hz": 9999999.999998946,
+        "mean_IQ_magnitude_V": 0.3496690323405438
+      }
+    }
+  },
+  {
+    "stem": "Baseline_20261216_202717",
+    "acquired_utc": "2026-12-16T19:27:18.005857593600 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input 1 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 2 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 3 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 40.998 458 867 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 4 (off), DC, 300 MHz, 50 Ohm, 4 Vpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 1 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output 1 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 2 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 3 (on) - Sine wave, 27.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 4 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T19:27:18.005857593600 UTC",
+      "# % carrier, undelayed, PT. PM is also the source, splitters in HW on both sides",
+      "# % Time (s), Input 1 Set Frequency (Hz), Input 1 Frequency (Hz), Input 1 Phase (cyc), Input 1 I (V), Input 1 Q (V), Input 2 Set Frequency (Hz), Input 2 Frequency (Hz), Input 2 Phase (cyc), Input 2 I (V), Input 2 Q (V), Input 3 Set Frequency (Hz), Input 3 Frequency (Hz), Input 3 Phase (cyc), Input 3 I (V), Input 3 Q (V)"
+    ],
+    "files": {
+      "Baseline_20261216_202717.txt": {
+        "bytes": 1488,
+        "sha256": "39fc73cb67c0c9a5ffad590d174706aed74bb54acdfa05f779e93725fd8c8260"
+      },
+      "Baseline_20261216_202717.npy": {
+        "bytes": 6312016,
+        "sha256": "e383cfa6a623d0c15e40527f10afe16df30cbbec6373bd4c455762e248caf7e1"
+      },
+      "Baseline_20261216_202717.li": {
+        "bytes": 4890792,
+        "sha256": "5ccc6eaaad13bb59c616b3e1d8b16e2e9e3e3c6bdc36453f384a32f91d1bb479"
+      }
+    },
+    "samples": 49308,
+    "first_s": 0.0,
+    "last_s": 330.8936757248,
+    "span_s": 330.8936757248,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input 1 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 1 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 1 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 2 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 3 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "1": {
+        "mean_frequency_Hz": 27000000.00000991,
+        "mean_IQ_magnitude_V": 0.06858164911418453
+      },
+      "2": {
+        "mean_frequency_Hz": 26999999.99999922,
+        "mean_IQ_magnitude_V": 0.11631387018535587
+      },
+      "3": {
+        "mean_frequency_Hz": 40998458.862303644,
+        "mean_IQ_magnitude_V": 0.033520695966714024
+      }
+    }
+  },
+  {
+    "stem": "Baseline_20261216_204107",
+    "acquired_utc": "2026-12-16T19:41:08.894124550400 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input 1 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 2 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 3 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 40.998 458 867 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 4 (on), DC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 41.095 890 410 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output 1 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 2 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 3 (on) - Sine wave, 27.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 4 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-16T19:41:08.894124550400 UTC",
+      "# % carrier, undelayed, PT, sysref. PM is also the source, splitters in HW on both sides",
+      "# % Time (s), Input 1 Set Frequency (Hz), Input 1 Frequency (Hz), Input 1 Phase (cyc), Input 1 I (V), Input 1 Q (V), Input 2 Set Frequency (Hz), Input 2 Frequency (Hz), Input 2 Phase (cyc), Input 2 I (V), Input 2 Q (V), Input 3 Set Frequency (Hz), Input 3 Frequency (Hz), Input 3 Phase (cyc), Input 3 I (V), Input 3 Q (V), Input 4 Set Frequency (Hz), Input 4 Frequency (Hz), Input 4 Phase (cyc), Input 4 I (V), Input 4 Q (V)"
+    ],
+    "files": {
+      "Baseline_20261216_204107.txt": {
+        "bytes": 1602,
+        "sha256": "772f907bf88a3e5bcb366de1f979022bb0ba417086a447b264b0e700854ca088"
+      },
+      "Baseline_20261216_204107.npy": {
+        "bytes": 109088176,
+        "sha256": "dbf8d453a1f2e151cfa3c9895d14369c352a9e125b98a0b82a8f826198f116bd"
+      },
+      "Baseline_20261216_204107.li": {
+        "bytes": 85816320,
+        "sha256": "bb480f1f143db831736e37bf2dd7db2c8fcb5cf036fe36a22a93a80486fcdd13"
+      }
+    },
+    "samples": 649330,
+    "first_s": 0.0,
+    "last_s": 4357.5731552256,
+    "span_s": 4357.5731552256,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input 1 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 1 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 1 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 2 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 3 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 4 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 4 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 4 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 4 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 4 Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "1": {
+        "mean_frequency_Hz": 27000000.000009943,
+        "mean_IQ_magnitude_V": 0.06857384673384197
+      },
+      "2": {
+        "mean_frequency_Hz": 26999999.999999247,
+        "mean_IQ_magnitude_V": 0.11632391045465494
+      },
+      "3": {
+        "mean_frequency_Hz": 40998458.862303354,
+        "mean_IQ_magnitude_V": 0.03351521557978674
+      },
+      "4": {
+        "mean_frequency_Hz": 41095890.41095559,
+        "mean_IQ_magnitude_V": 0.19017735885293796
+      }
+    }
+  },
+  {
+    "stem": "Baseline_20261217_115913",
+    "acquired_utc": "2026-12-17T10:59:13.180897670400 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input 1 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 2 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 3 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 40.998 458 867 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 4 (on), DC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 41.095 890 410 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output 1 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 2 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 3 (on) - Sine wave, 27.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 4 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-17T10:59:13.180897670400 UTC",
+      "# % carrier, undelayed, PT, sysref. PM is also the source, splitters in HW on both sides. put the DL back in the rack since previous measurement",
+      "# % Time (s), Input 1 Set Frequency (Hz), Input 1 Frequency (Hz), Input 1 Phase (cyc), Input 1 I (V), Input 1 Q (V), Input 2 Set Frequency (Hz), Input 2 Frequency (Hz), Input 2 Phase (cyc), Input 2 I (V), Input 2 Q (V), Input 3 Set Frequency (Hz), Input 3 Frequency (Hz), Input 3 Phase (cyc), Input 3 I (V), Input 3 Q (V), Input 4 Set Frequency (Hz), Input 4 Frequency (Hz), Input 4 Phase (cyc), Input 4 I (V), Input 4 Q (V)"
+    ],
+    "files": {
+      "Baseline_20261217_115913.txt": {
+        "bytes": 1658,
+        "sha256": "e436402b7c594b7a4cf74c1453ef096834b111be6920d3116e37e717734e5464"
+      },
+      "Baseline_20261217_115913.npy": {
+        "bytes": 190287112,
+        "sha256": "b37f958a5d1552aecbe02b105c28ce9ee93922e5612676b64d875622c8f0c34c"
+      },
+      "Baseline_20261217_115913.li": {
+        "bytes": 149691544,
+        "sha256": "433c614ad15e6ab79bcfafbbfae7813433d7a889488e43b088cbd65891a59e2f"
+      }
+    },
+    "samples": 1132657,
+    "first_s": 0.0,
+    "last_s": 7601.125746278401,
+    "span_s": 7601.125746278401,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input 1 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 1 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 1 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 1 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 2 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 3 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 4 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 4 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 4 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 4 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 4 Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "1": {
+        "mean_frequency_Hz": 27000000.000009894,
+        "mean_IQ_magnitude_V": 0.06866807980160249
+      },
+      "2": {
+        "mean_frequency_Hz": 26999999.999999244,
+        "mean_IQ_magnitude_V": 0.1164264148239553
+      },
+      "3": {
+        "mean_frequency_Hz": 40998458.862303056,
+        "mean_IQ_magnitude_V": 0.03355876428726936
+      },
+      "4": {
+        "mean_frequency_Hz": 41095890.41095528,
+        "mean_IQ_magnitude_V": 0.1900523844256662
+      }
+    }
+  },
+  {
+    "stem": "Baseline1_20261217_204620",
+    "acquired_utc": "2026-12-17T19:46:21.081741747200 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 048 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 40.998 458 860 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (on) - Sine wave, 27.000 000 000 000 MHz, 300 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-17T19:46:21.081741747200 UTC",
+      "# % carrier, Sysref. PT off, ref coming from Rb, 7s; moku pol turned on. physical splitter on SYSref signal for attenuation. PM3 is signal source",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline1_20261217_204620.txt": {
+        "bytes": 954,
+        "sha256": "d61fa512d57f99e2669ac65b2bb24adeb40d3a88c46ba992918046cc961d7e91"
+      },
+      "Baseline1_20261217_204620.npy": {
+        "bytes": 249648,
+        "sha256": "7e087b7f697e322d8e0e98ba3e39f35709b014570be7feb78521343005c31918"
+      },
+      "Baseline1_20261217_204620.li": {
+        "bytes": 188632,
+        "sha256": "9d8ac2edbc1132476525ee312bd1084b05095da57059cde46831d81308a9b864"
+      }
+    },
+    "samples": 2832,
+    "first_s": 0.0,
+    "last_s": 18.9985193984,
+    "span_s": 18.9985193984,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.000010807,
+        "mean_IQ_magnitude_V": 0.1482636233280324
+      },
+      "B": {
+        "mean_frequency_Hz": 40998458.86232153,
+        "mean_IQ_magnitude_V": 0.07283553909477146
+      }
+    }
+  },
+  {
+    "stem": "Baseline2_20261217_204621",
+    "acquired_utc": "2026-12-17T19:46:22.204195225600 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 26.999 999 994 635 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 26.999 999 996 762 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-17T19:46:22.204195225600 UTC",
+      "# % carrier, undelayed optical",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline2_20261217_204621.txt": {
+        "bytes": 838,
+        "sha256": "5745db6016d778130f95db6bf2c6c5716c061720a7d44e9b943c120c98027d38"
+      },
+      "Baseline2_20261217_204621.npy": {
+        "bytes": 190776,
+        "sha256": "3f7049ccbb2673951e5eaf6435b4a9ba3013e0aa0e1dc4f4b68795bc8f65fb1b"
+      },
+      "Baseline2_20261217_204621.li": {
+        "bytes": 144296,
+        "sha256": "16e5080afdcbad47404e88a75ed988f0151b39dce2f2bf963cac194093e98212"
+      }
+    },
+    "samples": 2163,
+    "first_s": 0.0,
+    "last_s": 14.508936396800001,
+    "span_s": 14.508936396800001,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 26999999.99999277,
+        "mean_IQ_magnitude_V": 0.14826452060169115
+      },
+      "B": {
+        "mean_frequency_Hz": 27000000.000007987,
+        "mean_IQ_magnitude_V": 0.0060862154833061
+      }
+    }
+  },
+  {
+    "stem": "Baseline3_20261217_204622",
+    "acquired_utc": "2026-12-17T19:46:23.412548380800 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 41.095 890 414 402 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (on) - Sine wave, 27.000 000 000 000 MHz, 240 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-17T19:46:23.412548380800 UTC",
+      "# % carrier, LSB",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline3_20261217_204622.txt": {
+        "bytes": 825,
+        "sha256": "42f7059229d1596d584c8434e5c993be51b811a271dd632a2a7072191ebc0e90"
+      },
+      "Baseline3_20261217_204622.npy": {
+        "bytes": 192360,
+        "sha256": "1a813d8d17f1b08f62e2f326011663caf8da57eaa74815f57a94315a51593096"
+      },
+      "Baseline3_20261217_204622.li": {
+        "bytes": 145464,
+        "sha256": "39a76d2e4a2a3036b456895cf3126bcd5f03c2ff989a4f88c132e110ace1d369"
+      }
+    },
+    "samples": 2181,
+    "first_s": 0.0,
+    "last_s": 14.629732352000001,
+    "span_s": 14.629732352000001,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.000001863,
+        "mean_IQ_magnitude_V": 0.14826466214933914
+      },
+      "B": {
+        "mean_frequency_Hz": 41095890.41095736,
+        "mean_IQ_magnitude_V": 0.1922044602737596
+      }
+    }
+  },
+  {
+    "stem": "Baseline1_20261217_204746",
+    "acquired_utc": "2026-12-17T19:47:47.101883622400 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 221 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 40.998 458 860 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (on) - Sine wave, 27.000 000 000 000 MHz, 300 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-17T19:47:47.101883622400 UTC",
+      "# % carrier, Sysref. PT off, ref coming from Rb, 7s; moku pol turned on. physical splitter on SYSref signal for attenuation. PM3 is signal source",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline1_20261217_204746.txt": {
+        "bytes": 954,
+        "sha256": "aa5d8181a1f17e2ebf9633e31ecfe46116ea2b4b23bd22c645f360bc59a19cd4"
+      },
+      "Baseline1_20261217_204746.npy": {
+        "bytes": 3027192,
+        "sha256": "5f254772d3322b8c8a0b0baaa363da798de18b9f6c809226f7875dd3a030f0ae"
+      },
+      "Baseline1_20261217_204746.li": {
+        "bytes": 2275256,
+        "sha256": "8af982ff7d2be3f9acebb95b5b8a3806823a4616bf779f2a719e6c44bd86e595"
+      }
+    },
+    "samples": 34395,
+    "first_s": 0.0,
+    "last_s": 230.8142268416,
+    "span_s": 230.8142268416,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.000008326,
+        "mean_IQ_magnitude_V": 0.1482777810131772
+      },
+      "B": {
+        "mean_frequency_Hz": 40998458.862305656,
+        "mean_IQ_magnitude_V": 0.07284113325630322
+      }
+    }
+  },
+  {
+    "stem": "Baseline2_20261217_204747",
+    "acquired_utc": "2026-12-17T19:47:48.318289510400 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 665 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 26.999 999 999 862 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-17T19:47:48.318289510400 UTC",
+      "# % carrier, undelayed optical",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline2_20261217_204747.txt": {
+        "bytes": 838,
+        "sha256": "64cd2107765d7c9300912e75136983712e0f50fd8705ce0f79aaaea1aaf6e45f"
+      },
+      "Baseline2_20261217_204747.npy": {
+        "bytes": 3009856,
+        "sha256": "181daa2964261ae3121520749bded8fbf2c40adbab9e890c9f872585d5bd8ecf"
+      },
+      "Baseline2_20261217_204747.li": {
+        "bytes": 2262040,
+        "sha256": "caf5b7a9f5e9ed340ed25379bef26b4a2ec02ec34d02d5cd8648f12e6bd8ded9"
+      }
+    },
+    "samples": 34198,
+    "first_s": 0.0,
+    "last_s": 229.4921822208,
+    "span_s": 229.4921822208,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.00000839,
+        "mean_IQ_magnitude_V": 0.14827763501922545
+      },
+      "B": {
+        "mean_frequency_Hz": 26999999.999996535,
+        "mean_IQ_magnitude_V": 0.0629156380845593
+      }
+    }
+  },
+  {
+    "stem": "Baseline3_20261217_204748",
+    "acquired_utc": "2026-12-17T19:47:49.540064438400 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input A (on), set frequency 27.000 000 000 000 MHz, auto-acquire off, 100 kHz bandwidth",
+      "# % Input B (on), set frequency 41.095 890 412 746 MHz, auto-acquire on, 100 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output A (on) - Sine wave, 27.000 000 000 000 MHz, 240 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output B (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-17T19:47:49.540064438400 UTC",
+      "# % carrier, LSB",
+      "# % Time (s), Input A Set Frequency (Hz), Input A Frequency (Hz), Input A Phase (cyc), Input A I (V), Input A Q (V), Input B Set Frequency (Hz), Input B Frequency (Hz), Input B Phase (cyc), Input B I (V), Input B Q (V)"
+    ],
+    "files": {
+      "Baseline3_20261217_204748.txt": {
+        "bytes": 825,
+        "sha256": "b61465fc4ca8994134c3de461137200f8af66359e17e5c17d28b769bd6ea8899"
+      },
+      "Baseline3_20261217_204748.npy": {
+        "bytes": 2991112,
+        "sha256": "f88e6c82ac91010498aa4633ce8391509dccaa9d93729c30900b3aad86b29f98"
+      },
+      "Baseline3_20261217_204748.li": {
+        "bytes": 2248024,
+        "sha256": "86a77df054d3fc92d646e722b506fbc191c92175713e2f4d0fa9b6e8151b01eb"
+      }
+    },
+    "samples": 33985,
+    "first_s": 0.0,
+    "last_s": 228.0627634176,
+    "span_s": 228.0627634176,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input A Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input A Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input A I (V)",
+        "<f8"
+      ],
+      [
+        "Input A Q (V)",
+        "<f8"
+      ],
+      [
+        "Input B Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input B Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input B I (V)",
+        "<f8"
+      ],
+      [
+        "Input B Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "A": {
+        "mean_frequency_Hz": 27000000.000011016,
+        "mean_IQ_magnitude_V": 0.14827750130591202
+      },
+      "B": {
+        "mean_frequency_Hz": 41095890.41095447,
+        "mean_IQ_magnitude_V": 0.1922367330056799
+      }
+    }
+  },
+  {
+    "stem": "Baseline_20261218_183418",
+    "acquired_utc": "2026-12-18T17:34:18.230836713600 UTC",
+    "header": [
+      "# % Moku:Pro Phasemeter",
+      "# % Input 1 (off), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 2 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Input 3 (on), AC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 27.000 000 000 870 MHz, auto-acquire on, 10 kHz bandwidth",
+      "# % Input 4 (on), DC, 300 MHz, 50 Ohm, 400 mVpp, set frequency 41.095 890 410 000 MHz, auto-acquire off, 10 kHz bandwidth",
+      "# % Acquisition rate: 1.4901161194e+02 Hz",
+      "# % Advanced settings: phase wrapping at Off, phase auto-reset at Off",
+      "# % Output 1 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 2 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 3 (on) - Sine wave, 27.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % Output 4 (off) - Sine wave, 1.000 000 000 000 MHz, 500 mVpp, 0.000 000 deg, 0.000 0 V offset",
+      "# % External 10 MHz clock",
+      "# % Acquired 2026-12-18T17:34:18.230836713600 UTC",
+      "# % undelayed, carrier, sysref. PM is also the source, splitters in HW for input. DL back in the rack. Moku Pola is off",
+      "# % Time (s), Input 2 Set Frequency (Hz), Input 2 Frequency (Hz), Input 2 Phase (cyc), Input 2 I (V), Input 2 Q (V), Input 3 Set Frequency (Hz), Input 3 Frequency (Hz), Input 3 Phase (cyc), Input 3 I (V), Input 3 Q (V), Input 4 Set Frequency (Hz), Input 4 Frequency (Hz), Input 4 Phase (cyc), Input 4 I (V), Input 4 Q (V)"
+    ],
+    "files": {
+      "Baseline_20261218_183418.txt": {
+        "bytes": 1530,
+        "sha256": "6c3f2a8ce7241e1b890ad74227ebd32de4e39957f44fd16bd7bf71b7082a75ff"
+      },
+      "Baseline_20261218_183418.npy": {
+        "bytes": 2253008,
+        "sha256": "77ab59b23ea57643f1393b3edf510948bd8f7cfbf7f00fcb0958fcf23835faba"
+      },
+      "Baseline_20261218_183418.li": {
+        "bytes": 1746928,
+        "sha256": "383b40268af57cd5c9262e76b04cc8f44a2add29318abec0a9096b9d6000ed14"
+      }
+    },
+    "samples": 17597,
+    "first_s": 0.0,
+    "last_s": 118.0847570944,
+    "span_s": 118.0847570944,
+    "dtype": [
+      [
+        "Time (s)",
+        "<f8"
+      ],
+      [
+        "Input 2 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 2 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 2 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 2 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 3 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 3 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 3 Q (V)",
+        "<f8"
+      ],
+      [
+        "Input 4 Set Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 4 Frequency (Hz)",
+        "<f8"
+      ],
+      [
+        "Input 4 Phase (cyc)",
+        "<f8"
+      ],
+      [
+        "Input 4 I (V)",
+        "<f8"
+      ],
+      [
+        "Input 4 Q (V)",
+        "<f8"
+      ]
+    ],
+    "channels": {
+      "2": {
+        "mean_frequency_Hz": 26999999.99999919,
+        "mean_IQ_magnitude_V": 0.13275142020097952
+      },
+      "3": {
+        "mean_frequency_Hz": 27000000.000010695,
+        "mean_IQ_magnitude_V": 0.1496794257835064
+      },
+      "4": {
+        "mean_frequency_Hz": 41095890.410955064,
+        "mean_IQ_magnitude_V": 0.19014468653845343
+      }
+    }
+  }
+]
