@@ -1,0 +1,28 @@
+{
+  "sideband": "LSB",
+  "delay_s": 7.0,
+  "delay_fit": null,
+  "frequencies_Hz": {
+    "C1": 27000000.000007633,
+    "PD1": 26999999.999995675,
+    "P1": 40998458.862304576,
+    "C1_duplicate_SB": 27000000.000008635,
+    "SB": 9954545.454554532
+  },
+  "SB_pilot_gain": -0.4157584216202403,
+  "SB_formula": "C3-SB+(fSB-fC3)/fPT*PT",
+  "PT_formula": "C2-D(R)-fC2/fPT*PT+fR/fPT*D(PT)",
+  "RMS_cycles_0p02_to_1_Hz": {
+    "raw": 1.892959192001108e-05,
+    "pt": 1.17362373334253e-05,
+    "sb_raw": 6.218340514375057e-06,
+    "sb": 2.9406746242136233e-06,
+    "opposite": 1.1960913434023795e-05
+  },
+  "windows": {
+    "accepted_windows": 3,
+    "candidate_windows": 3,
+    "window_seconds": 653.2511039488
+  },
+  "baseline": "Old baseline (reconstructed)"
+}
